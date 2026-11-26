@@ -1,5 +1,42 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Authentication
+
+GitHub OAuth creates Spring's HttpOnly `ACA_SESSION` cookie. The frontend
+proxies `/oauth2/*`, `/login/oauth2/*`, and `/api/*` to the same backend
+(`NEXT_PUBLIC_API_BASE_URL`, default `http://localhost:8080`) so login and
+profile requests share the same browser origin and cookie. Register
+`http://localhost:3000/login/oauth2/code/github` as the local GitHub callback.
+
+After OAuth returns to `/auth/callback`, `/api/auth/me` verifies the session
+and sets `acs_auth_cookie`, a routing hint shared with `proxy.ts`. This fixes
+the previous mismatch where the proxy looked for `aca_auth` and rejected
+successful logins. The hint is not a credential: the dashboard guard verifies
+the session and Spring protects every private API. A 401 clears the hint and
+cached user; a 403 displays an access error; transport errors allow retry.
+Login stays reachable even when the hint outlives the real session.
+
+All current GitHub accounts receive `ROLE_USER`; the dashboard has no
+additional role restriction. GitHub access tokens stay encrypted in the
+backend database and are never used as browser credentials. Logs record
+failure status or type without cookies, tokens, or profile data.
+
+Run the authentication regressions from `client`:
+
+```bash
+npx playwright install chromium
+npm run test:auth
+npx tsc --noEmit
+```
+
+Browser tests exercise the real Next.js routes with simulated OAuth and API
+responses, including cookie persistence, redirects, expiry, forbidden access,
+network errors, timeouts, and logout. They do not contact GitHub. From `server`,
+run `./mvnw -Dtest=AuthFlowTests test` (or `mvnw.cmd` on Windows) for the real
+Spring Security filter tests, which do not require PostgreSQL or provider
+credentials. These verify persisted sessions, USER/ADMIN authorities,
+credentialed CORS, public profile fields, OAuth handlers, and logout.
+
 ## Getting Started
 
 First, run the development server:

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 public class CurrentUser {
     public AppUserPrincipal require() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth == null || !(auth.getPrincipal() instanceof AppUserPrincipal principal)) {
+        if (auth == null || !auth.isAuthenticated() || !(auth.getPrincipal() instanceof AppUserPrincipal principal)) {
             throw new UnauthorizedException("Not authenticated");
         }
         return principal;

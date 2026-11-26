@@ -1,11 +1,12 @@
 'use client'
 
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
+import { AUTH_COOKIE } from "@/lib/auth";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "./query-keys";
 import { useRouter } from "next/navigation";
 
-export const AUTH_COOKIE = 'acs_auth_cookie'
+export { AUTH_COOKIE } from "@/lib/auth";
 
 export function setAuthCookie(authed: boolean) {
     if (typeof document === "undefined") return;
@@ -19,16 +20,19 @@ export function setAuthCookie(authed: boolean) {
 export function useCurrentUser() {
     return useQuery({
         queryKey: queryKeys.auth.me(),
-        // A failed /api/auth/me means there is no valid session; retrying cannot
-        // turn a 401 into a success and would only delay the redirect.
+        // Only a 401 proves the session is missing. Transport failures remain
+        // recoverable and must not be treated as a logout.
         retry: false,
-        queryFn: async () => {
+        queryFn: async ({ signal }) => {
             try {
-                const user = await api.me()
+                const user = await api.me(signal)
                 setAuthCookie(true)
                 return user
             } catch (error) {
-                setAuthCookie(false)
+                if (error instanceof ApiError && error.status === 401) {
+                    setAuthCookie(false)
+                    return null
+                }
                 throw error
             }
         }

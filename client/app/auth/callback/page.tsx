@@ -4,21 +4,12 @@ import { Spinner } from '@/components/ui/spinner'
 import { useCurrentUser } from '@/hooks/use-auth'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useEffect } from 'react'
+import { AUTH_RETURN_PATH, resolveNextPath } from '@/lib/auth'
+import { Button } from '@/components/ui/button'
 
 // Where the app surfaces failed sign-in attempts. Kept in sync with the
 // backend OAuth2 failure handler (SecurityConfig#oauth2FailureHandler).
 const OAUTH_ERROR_PATH = '/login?error=oauth_failed'
-
-/**
- * Only allow same-origin, path-relative targets so a crafted `?next=` value
- * cannot turn the callback into an open redirect.
- */
-function resolveNextPath(next: string | null): string {
-  if (!next || !next.startsWith('/') || next.startsWith('//')) {
-    return '/dashboard'
-  }
-  return next
-}
 
 function CallbackLoading() {
   return (
@@ -33,12 +24,12 @@ function CallbackContent() {
   const router = useRouter()
   const params = useSearchParams()
 
-  const next = resolveNextPath(params.get('next'))
+  const requestedNext = params.get('next')
   const providerError = params.get('error')
 
   // The backend only redirects here after GitHub has established the session
   // cookie, so the hook verifies it via /api/auth/me and records the result.
-  const { data: user, isPending, isError } = useCurrentUser()
+  const { data: user, isPending, isError, refetch } = useCurrentUser()
 
   useEffect(() => {
     // The provider rejected the request (e.g. the user denied access), so there
@@ -50,15 +41,33 @@ function CallbackContent() {
 
     if (isPending) return
 
+    // A transient failure must not redirect using a stale cached profile.
+    if (isError) return
+
     if (user) {
-      router.replace(next)
+      let storedNext: string | null = null
+      try {
+        storedNext = sessionStorage.getItem(AUTH_RETURN_PATH)
+        sessionStorage.removeItem(AUTH_RETURN_PATH)
+      } catch {
+        console.warn('[auth] Return path storage unavailable; using dashboard after sign-in')
+      }
+      router.replace(resolveNextPath(requestedNext ?? storedNext))
       return
     }
 
-    if (isError) {
-      router.replace(OAUTH_ERROR_PATH)
-    }
-  }, [providerError, isPending, user, isError, next, router])
+    router.replace(OAUTH_ERROR_PATH)
+  }, [providerError, isPending, user, isError, requestedNext, router])
+
+  if (isError && !providerError) {
+    return (
+      <div role="alert">
+        <p>We couldn&apos;t verify your sign-in. Please try again.</p>
+        <Button onClick={() => refetch()}>Try again</Button>
+        <a href="/login">Back to sign in</a>
+      </div>
+    )
+  }
 
   return <CallbackLoading />
 }

@@ -2,6 +2,8 @@ package ai_codebase_assistence.server.config;
 
 import ai_codebase_assistence.server.security.GithubOAuth2UserService;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,6 +22,8 @@ import org.springframework.security.web.servlet.util.matcher.PathPatternRequestM
 @EnableWebSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
+
+    private static final Logger logger = LoggerFactory.getLogger(SecurityConfig.class);
 
     private final GithubOAuth2UserService githubOAuth2UserService;
 
@@ -55,7 +59,11 @@ public class SecurityConfig {
                         // "Failed to fetch" and cannot tell "signed out" apart
                         // from "network down". API callers get a real 401.
                         .defaultAuthenticationEntryPointFor(
-                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
+                                (request, response, exception) -> {
+                                    logger.debug("Unauthenticated API request: {} {}", request.getMethod(), request.getRequestURI());
+                                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
+                                            .commence(request, response, exception);
+                                },
                                 PathPatternRequestMatcher.withDefaults().matcher("/api/**")
                         )
                 )
@@ -68,9 +76,10 @@ public class SecurityConfig {
                 )
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
-                        .logoutSuccessHandler((request, response, authentication) ->
-                                response.setStatus(HttpStatus.NO_CONTENT.value())
-                        )
+                        .logoutSuccessHandler((request, response, authentication) -> {
+                            logger.info("Session logout completed");
+                            response.setStatus(HttpStatus.NO_CONTENT.value());
+                        })
                         .invalidateHttpSession(true)
                         .clearAuthentication(true)
                         .deleteCookies("ACA_SESSION")
@@ -88,7 +97,10 @@ public class SecurityConfig {
 
         handler.setDefaultTargetUrl(frontendUrl + "/auth/callback");
         handler.setAlwaysUseDefaultTargetUrl(true);
-        return handler;
+        return (request, response, authentication) -> {
+            logger.info("GitHub sign-in completed; redirecting to frontend callback");
+            handler.onAuthenticationSuccess(request, response, authentication);
+        };
     }
 
     @Bean
@@ -99,6 +111,11 @@ public class SecurityConfig {
                 new SimpleUrlAuthenticationFailureHandler();
 
         handler.setDefaultFailureUrl(frontendUrl + "/login?error=oauth_failed");
-        return handler;
+        return (request, response, exception) -> {
+            // Exception messages can include provider response data. Log only
+            // the failure type, never tokens, session IDs, or user attributes.
+            logger.warn("GitHub sign-in failed: {}", exception.getClass().getSimpleName());
+            handler.onAuthenticationFailure(request, response, exception);
+        };
     }
 }

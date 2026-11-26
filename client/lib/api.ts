@@ -16,9 +16,8 @@ export class ApiError extends Error {
 }
 
 export function getApiBaseUrl() {
-    // Must stay in sync with `next.config.ts`; :3000 is the Next.js dev server,
-    // so defaulting there would send API calls to a route that does not exist.
-    return process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080"
+    // API and OAuth requests must share the browser origin and session cookie.
+    return ""
 }
 
 export function getGitHubLoginUrl() {
@@ -31,7 +30,7 @@ export function getGitHubLoginUrl() {
 async function parseError(res: Response): Promise<string> {
     try {
         const data = await res.json();
-        return data.message ?? data.error ?? res.statusText;
+        return data.detail ?? data.message ?? data.error ?? res.statusText;
     } catch {
         return res.statusText || "Request failed";
     }
@@ -46,6 +45,9 @@ export async function apiFetch<T>(
     init?: RequestInit
 ): Promise<T> {
     const controller = new AbortController();
+    const abort = () => controller.abort(init?.signal?.reason);
+    if (init?.signal?.aborted) abort();
+    init?.signal?.addEventListener("abort", abort, { once: true });
     const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
     try {
@@ -53,6 +55,7 @@ export async function apiFetch<T>(
             ...init,
             signal: controller.signal,
             credentials: "include",
+            cache: "no-store",
             headers: {
                 "Content-Type": "application/json",
                 ...(init?.headers ?? {}),
@@ -67,22 +70,30 @@ export async function apiFetch<T>(
             return undefined as T;
         }
 
-        return res.json() as Promise<T>;
+        return await res.json() as T;
     } catch (error) {
         // The timeout aborts the request; surface it as a normal ApiError so
         // callers can fail fast instead of spinning forever.
-        if (controller.signal.aborted && !(error instanceof ApiError)) {
-            throw new ApiError(408, "The request timed out. Please try again.");
+        if (controller.signal.aborted && !init?.signal?.aborted && !(error instanceof ApiError)) {
+            error = new ApiError(408, "The request timed out. Please try again.");
+        }
+        if (!init?.signal?.aborted) {
+            // Never log cookies, tokens, profile data, or raw server responses.
+            console.warn("[auth-api] Request failed", {
+                path: path.split("?")[0],
+                status: error instanceof ApiError ? error.status : "network_error",
+            });
         }
         throw error;
     } finally {
         clearTimeout(timeoutId);
+        init?.signal?.removeEventListener("abort", abort);
     }
 }
 
 export const api = {
-    me: () => apiFetch<User>("/api/auth/me"),
-    logout: () => apiFetch<User>("/api/auth/logout", {
+    me: (signal?: AbortSignal) => apiFetch<User>("/api/auth/me", { signal }),
+    logout: () => apiFetch<void>("/api/auth/logout", {
         method: "POST",
     }),
 }
