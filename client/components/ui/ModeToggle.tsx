@@ -22,7 +22,7 @@ export function ModeToggle() {
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" size="icon" />}>
+            <DropdownMenuTrigger render={<Button variant="outline" size="icon" className="relative" />}>
                 {mounted && (
                     <>
                         <Sun className={`h-[1.2rem] w-[1.2rem] transition-all ${resolvedTheme === "dark" ? "scale-0 -rotate-90" : "scale-100 rotate-0"}`} />
