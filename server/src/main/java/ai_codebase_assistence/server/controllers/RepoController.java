@@ -2,9 +2,13 @@ package ai_codebase_assistence.server.controllers;
 
 import ai_codebase_assistence.server.dto.IndexStatusResponse;
 import ai_codebase_assistence.server.dto.RepositoryResponse;
+import ai_codebase_assistence.server.entity.Repository;
 import ai_codebase_assistence.server.security.CurrentUser;
 import ai_codebase_assistence.server.services.RepoService;
+import ai_codebase_assistence.server.services.indexing.IndexingService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,6 +20,7 @@ import java.util.UUID;
 public class RepoController {
     private final RepoService repoService;
     private final CurrentUser currentUser;
+    private final IndexingService indexingService;
 
     @GetMapping
     public List<RepositoryResponse> list(
@@ -37,5 +42,13 @@ public class RepoController {
     public IndexStatusResponse status(@PathVariable UUID id) {
         UUID userId = currentUser.require().getId();
         return repoService.status(id, userId);
+    }
+
+    @PostMapping("/{id}/index")
+    public ResponseEntity<RepositoryResponse> index(@PathVariable UUID id) {
+        UUID userId = currentUser.require().getId();
+        Repository repo = indexingService.startIndexing(id, userId);
+        indexingService.indexAsync(id, userId);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(repoService.toResponse(repo));
     }
 }
