@@ -16,6 +16,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.*;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+import org.springframework.security.web.util.matcher.OrRequestMatcher;
 
 
 @Configuration
@@ -36,10 +37,11 @@ public class SecurityConfig {
 
         http
                 .cors(Customizer.withDefaults())
-                // Enable session-bound CSRF validation for the new indexing action.
+                // Enable session-bound CSRF validation for indexing and chat mutations.
                 // Other existing POST endpoints retain their current contract.
-                .csrf(csrf -> csrf.requireCsrfProtectionMatcher(
-                        PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.POST, "/api/repos/{id}/index")))
+                .csrf(csrf -> csrf.requireCsrfProtectionMatcher(new OrRequestMatcher(
+                        PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.POST, "/api/repos/{id}/index"),
+                        PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.POST, "/api/chat/**"))))
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 )

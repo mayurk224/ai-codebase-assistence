@@ -68,9 +68,13 @@ convert existing vectors or alter their dimensionality. Retaining the default
 - Streaming uses `stream: true` and SSE. The client accepts processing comments and
   `[DONE]`, checks top-level and choice-level errors, and fails truncated streams.
   A stream that has started is never automatically replayed. Cancellation closes
-  the response body. The repository currently exposes indexing and retrieval
-  services; a chat HTTP controller is not present. These streaming guarantees apply
-  to the injected Spring AI `ChatModel` for current or future callers.
+  the response body. The chat API exposes session creation/listing at
+  `/api/chat/sessions`, history at `/api/chat/sessions/{id}`, and streamed replies at
+  `/api/chat/sessions/{id}/messages`. Sessions require an owned, indexed repository.
+  Chat POST requests require the session-bound CSRF token from `/api/auth/csrf`.
+  Streams emit `user_message`, `token`, `assistant_message`, and `done`; provider or
+  persistence failures emit a safe `error` event instead of `done`. Only complete,
+  nonblank assistant replies are saved. Timeouts and disconnects cancel generation.
 - An HTTP 200 containing an error is treated as a failure. Invalid/empty JSON
   responses become gateway failures. The SDK owns bounded exponential-backoff
   retries for transient HTTP/network failures, so there is no second retry loop.

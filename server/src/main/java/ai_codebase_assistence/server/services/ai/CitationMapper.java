@@ -31,7 +31,20 @@ public class CitationMapper {
         try {
             return jsonMapper.writeValueAsString(citations);
         } catch (JacksonException e) {
-            return "[]";
+            throw new IllegalStateException("Unable to serialize chat citations", e);
+        }
+    }
+
+    public List<CitationDto> fromJson(String citations) {
+        if (citations == null || citations.isBlank()) {
+            return List.of();
+        }
+        try {
+            var type = jsonMapper.getTypeFactory().constructCollectionType(List.class, CitationDto.class);
+            List<CitationDto> result = jsonMapper.readValue(citations, type);
+            return result == null ? List.of() : result;
+        } catch (JacksonException e) {
+            return List.of();
         }
     }
 

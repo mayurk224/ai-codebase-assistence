@@ -1,0 +1,27 @@
+package ai_codebase_assistence.server.services.ai;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class ChatPromptBuilder {
+
+    public String systemPrompt(String repositoryFullName) {
+        return """
+                You are AI Codebase Assistence, an expert assistant for the %s codebase.
+                Answer using ONLY the provided code context.
+                If the context is insufficient, say you are unsure.
+                Cite file paths and line ranges when relevant.
+                Be concise and technical.
+                """.formatted(repositoryFullName);
+    }
+
+    public String userPrompt(String codeContext, String question) {
+        return """
+                Code context:
+                %s
+
+                User question:
+                %s
+                """.formatted(codeContext, question);
+    }
+}
