@@ -2,11 +2,12 @@ package ai_codebase_assistence.server.services.indexing;
 
 import ai_codebase_assistence.server.entity.IndexStatus;
 import ai_codebase_assistence.server.entity.Repository;
-import ai_codebase_assistence.server.exceptions.BadRequestException;
+import ai_codebase_assistence.server.exceptions.ConflictException;
 import ai_codebase_assistence.server.exceptions.NotFoundException;
 import ai_codebase_assistence.server.repository.RepoRepository;
 import ai_codebase_assistence.server.services.UserService;
 import ai_codebase_assistence.server.services.ai.RagSettings;
+import ai_codebase_assistence.server.services.ai.OpenRouterErrors;
 import ai_codebase_assistence.server.services.github.GithubApiClient;
 import ai_codebase_assistence.server.services.github.GithubRateLimiter;
 
@@ -44,18 +45,20 @@ public class IndexingService {
     @Value("${app.indexing.max-file-bytes:102400}")
     private long maxFileBytes;
 
+    @Transactional
     public Repository startIndexing(UUID repoId, UUID userId) {
-        Repository repo = repoRepository.findByIdAndUserId(repoId, userId)
+        Repository repo = repoRepository.findOwnedForIndexing(repoId, userId)
                 .orElseThrow(() -> new NotFoundException("Repository not found"));
 
         if (repo.getIndexStatus() == IndexStatus.INDEXING) {
-            throw new BadRequestException("Indexing is already started");
+            throw new ConflictException("Indexing is already started");
         }
 
         repo.setIndexStatus(IndexStatus.INDEXING);
         repo.setFilesProcessed(0);
         repo.setFilesTotal(0);
         repo.setChunkCount(0);
+        repo.setIndexedAt(null);
         repo.setErrorMessage(null);
         repo.setUpdatedAt(Instant.now());
         return repoRepository.save(repo);
@@ -66,13 +69,18 @@ public class IndexingService {
         try {
             doIndex(repoId, userId);
         } catch (Exception ex) {
-            log.error("Error while indexing repo {} ", repoId, ex);
-            markFailed(repoId, ex.getMessage());
+            if (OpenRouterErrors.isOpenRouterFailure(ex)) {
+                log.warn("OpenRouter indexing failed repo={} status={}", repoId, OpenRouterErrors.status(ex));
+                markFailed(repoId, OpenRouterErrors.message(ex));
+            } else {
+                log.error("Error while indexing repo {} ", repoId, ex);
+                markFailed(repoId, "Repository indexing failed. Check your GitHub access and try again.");
+            }
         }
     }
 
     private void doIndex(UUID repoId, UUID userId) {
-        Repository repo = repoRepository.findById(repoId)
+        Repository repo = repoRepository.findByIdAndUserId(repoId, userId)
                 .orElseThrow(() -> new NotFoundException("Repository not found"));
         String token = userService.decryptAccessToken(userService.requireById(userId));
 
@@ -89,19 +97,17 @@ public class IndexingService {
         int totalChunks = 0;
 
         for (String path : filePaths) {
-            try {
-                String content = githubApiClient.getFileContent(
-                        token, repo.getOwner(), repo.getName(), path);
-                List<Document> chunks = codeChunker.chunkFile(repoId.toString(), path, content);
-                batch.addAll(chunks);
-                totalChunks += chunks.size();
-                if (batch.size() >= VECTOR_BATCH_SIZE) {
-                    vectorStore.add(batch);
+            String content = githubApiClient.getFileContent(
+                    token, repo.getOwner(), repo.getName(), path, repo.getDefaultBranch());
+            List<Document> chunks = codeChunker.chunkFile(repoId.toString(), path, content);
+            for (Document chunk : chunks) {
+                batch.add(chunk);
+                if (batch.size() == VECTOR_BATCH_SIZE) {
+                    vectorStore.add(List.copyOf(batch));
                     batch.clear();
                 }
-            } catch (Exception ex) {
-                log.warn("Error while processing file {} in {} ", path, repo.getFullName(), ex);
             }
+            totalChunks += chunks.size();
             processed++;
             if (processed % PROGRESS_EVERY_N_FILES == 0 || processed == filePaths.size()) {
                 updateProgress(repoId, filePaths.size(), processed, totalChunks, IndexStatus.INDEXING, null);
@@ -111,7 +117,7 @@ public class IndexingService {
         }
 
         if (!batch.isEmpty()) {
-            vectorStore.add(batch);
+            vectorStore.add(List.copyOf(batch));
         }
 
         markReady(repoId, filePaths.size(), processed, totalChunks, repo.getFullName());
@@ -136,12 +142,8 @@ public class IndexingService {
     }
 
     private void deleteExistingVectors(String repoId) {
-        try {
-            var filter = new FilterExpressionBuilder().eq(RagSettings.METADATA_REPO_ID, repoId).build();
-            vectorStore.delete(filter);
-        } catch (Exception ex) {
-            log.warn("Could not delete existing vectors for repo {}: {}", repoId, ex.getMessage());
-        }
+        var filter = new FilterExpressionBuilder().eq(RagSettings.METADATA_REPO_ID, repoId).build();
+        vectorStore.delete(filter);
     }
 
     @Transactional
@@ -180,7 +182,7 @@ public class IndexingService {
     }
 
     @Transactional
-    protected void markFailed(UUID repoId, String message) {
+    public void markFailed(UUID repoId, String message) {
         repoRepository.findById(repoId).ifPresent(repo -> {
             repo.setIndexStatus(IndexStatus.FAILED);
             repo.setErrorMessage(message != null && message.length() > 2000

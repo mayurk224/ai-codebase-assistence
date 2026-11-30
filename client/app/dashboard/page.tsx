@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useMutationState } from "@tanstack/react-query"
 import { FolderGit2, RefreshCwIcon, SearchX, TriangleAlert } from "lucide-react"
 
 import { AppSidebar } from "@/components/app-sidebar"
@@ -31,6 +32,10 @@ export default function Page() {
   const { data: repositories, isPending, isError, error, isFetching, refetch } =
     useRepos()
   const refreshRepos = useRefreshRepos()
+  const indexingRepoIds = useMutationState({
+    filters: { mutationKey: ["repos", "index"], status: "pending" },
+    select: (mutation) => mutation.state.variables as string,
+  })
 
   const [search, setSearch] = React.useState("")
   const [visibility, setVisibility] =
@@ -45,7 +50,10 @@ export default function Page() {
       if (visibility === "public" && repository.isPrivate) return false
       if (visibility === "private" && !repository.isPrivate) return false
 
-      if (status !== "all" && getRepositoryStatus(repository.indexStatus) !== status) {
+      // Keep the active card mounted as its status changes, so its polling and
+      // completion redirect survive a status filter such as "Not indexed".
+      if (status !== "all" && getRepositoryStatus(repository.indexStatus) !== status &&
+          !indexingRepoIds.includes(repository.id)) {
         return false
       }
 
@@ -57,7 +65,7 @@ export default function Page() {
 
       return true
     })
-  }, [repositories, search, status, visibility])
+  }, [repositories, search, status, visibility, indexingRepoIds])
 
   const hasActiveFilters =
     search.trim().length > 0 || visibility !== "all" || status !== "all"
@@ -71,7 +79,7 @@ export default function Page() {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <header className="flex shrink-0 flex-col gap-4 px-4 py-4 sm:px-6">
           <RepositoriesHeader
             repositoryCount={repositories?.length ?? 0}

@@ -7,6 +7,7 @@ import ai_codebase_assistence.server.security.CurrentUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,6 +19,13 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AuthController {
     private final CurrentUser currentUser;
+
+    @GetMapping("/csrf")
+    public ResponseEntity<Map<String, String>> csrf(CsrfToken token) {
+        currentUser.require();
+        return ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.noStore())
+                .body(Map.of("token", token.getToken(), "headerName", token.getHeaderName()));
+    }
 
     @GetMapping("/login-url")
     public Map<String,String> loginUrl(){

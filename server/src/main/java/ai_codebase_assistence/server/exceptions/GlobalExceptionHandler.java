@@ -1,5 +1,8 @@
 package ai_codebase_assistence.server.exceptions;
 
+import ai_codebase_assistence.server.services.ai.OpenRouterErrors;
+import com.openai.errors.OpenAIException;
+import com.openai.errors.OpenAIServiceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -16,6 +19,26 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 public class GlobalExceptionHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler(OpenAIException.class)
+    public ResponseEntity<ProblemDetail> handleOpenRouter(OpenAIException exception) {
+        int providerStatus = OpenRouterErrors.status(exception);
+        HttpStatus status = providerStatus == 429 ? HttpStatus.TOO_MANY_REQUESTS
+                : providerStatus == 408 || providerStatus == 504 ? HttpStatus.GATEWAY_TIMEOUT
+                : HttpStatus.BAD_GATEWAY;
+        logger.warn("OpenRouter request failed status={} errorType={}", providerStatus, exception.getClass().getSimpleName());
+        var response = ResponseEntity.status(status);
+        if (exception instanceof OpenAIServiceException service) {
+            service.headers().values("retry-after").stream().findFirst()
+                    .ifPresent(value -> response.header("Retry-After", value));
+        }
+        return response.body(ProblemDetail.forStatusAndDetail(status, OpenRouterErrors.message(exception)));
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ProblemDetail> handleConflict(ConflictException exception) {
+        return problem(HttpStatus.CONFLICT, exception.getMessage());
+    }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ProblemDetail> handleInvalidParameter(MethodArgumentTypeMismatchException exception) {

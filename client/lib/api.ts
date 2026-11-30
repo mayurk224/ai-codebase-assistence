@@ -133,10 +133,18 @@ export const api = {
     getRepo:(id: string) => apiFetch<Repository>(`/api/repos/${id}`, {
         method: "GET",
     }),
-    startIndex:(id: string) => apiFetch<IndexStatusResponse>(`/api/repos/${id}/index`, {
-        method: "POST",
-    }),
-    indexStatus:(id: string) => apiFetch<IndexStatusResponse>(`/api/repos/${id}/status`, {
+    startIndex: async (id: string, signal?: AbortSignal) => {
+        // Resolve owner, branch and file selection on the server from the owned ID.
+        // The token is session-bound and never persisted in browser storage.
+        const csrf = await apiFetch<{ token: string; headerName: string }>("/api/auth/csrf", { signal });
+        return apiFetch<Repository>(`/api/repos/${encodeURIComponent(id)}/index`, {
+            method: "POST",
+            headers: { [csrf.headerName]: csrf.token },
+            signal,
+        });
+    },
+    indexStatus:(id: string, signal?: AbortSignal) => apiFetch<IndexStatusResponse>(`/api/repos/${encodeURIComponent(id)}/status`, {
         method: "GET",
+        signal,
     }),
 }

@@ -28,7 +28,7 @@ export function RepositoriesHeader({
   isSyncing = false,
 }: RepositoriesHeaderProps) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
       <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger className="-ml-1" />
         <RepositoriesTitle count={repositoryCount} isLoading={isLoading} />

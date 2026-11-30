@@ -36,7 +36,10 @@ public class SecurityConfig {
 
         http
                 .cors(Customizer.withDefaults())
-                .csrf(csrf -> csrf.disable())
+                // Enable session-bound CSRF validation for the new indexing action.
+                // Other existing POST endpoints retain their current contract.
+                .csrf(csrf -> csrf.requireCsrfProtectionMatcher(
+                        PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.POST, "/api/repos/{id}/index")))
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 )

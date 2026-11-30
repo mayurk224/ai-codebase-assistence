@@ -77,11 +77,11 @@ public class GithubApiClient {
         return tree;
     }
 
-    public String getFileContent(String accessToken, String owner, String repo, String path) {
+    public String getFileContent(String accessToken, String owner, String repo, String path, String branch) {
         Map<String, Object> body = request(() -> client(accessToken).get()
                 .uri(UriComponentsBuilder.fromUriString(API_BASE)
                         .pathSegment("repos", owner, repo, "contents")
-                        .pathSegment(path.split("/", -1)).build().encode().toUri())
+                        .pathSegment(path.split("/", -1)).queryParam("ref", branch).build().encode().toUri())
                 .retrieve().body(MAP));
         if (!"base64".equals(body.get("encoding")) || !(body.get("content") instanceof String content)) {
             throw new GithubApiException(HttpStatus.BAD_GATEWAY, "GitHub returned unsupported file content");

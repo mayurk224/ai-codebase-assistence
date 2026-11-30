@@ -1,6 +1,8 @@
 "use client"
 
-import { ExternalLinkIcon, GitBranchIcon, LockIcon } from "lucide-react"
+import { useId, useRef } from "react"
+import { useRouter } from "next/navigation"
+import { DatabaseIcon, ExternalLinkIcon, GitBranchIcon, LoaderCircleIcon, LockIcon } from "lucide-react"
 import { cn } from "cn"
 
 import type { Repository } from "@/lib/api"
@@ -25,6 +27,7 @@ import {
 } from "@/components/repositories/language-distribution"
 import { LanguageIcon } from "@/components/repositories/language-icon"
 import { StatusBadge } from "@/components/repositories/status-badge"
+import { getIndexingError, useStartIndexing } from "@/hooks/use-repo"
 
 /** Descriptions longer than this are clamped and previewed on hover. */
 const DESCRIPTION_TRUNCATE_THRESHOLD = 120
@@ -43,6 +46,24 @@ function toLanguageStats(language: string | null): LanguageStat[] {
 }
 
 export function RepositoryCard({ repository, className }: RepositoryCardProps) {
+  const router = useRouter()
+  const indexing = useStartIndexing()
+  const submitting = useRef(false)
+  const feedbackId = useId()
+
+  async function handleIndex() {
+    if (submitting.current) return
+    submitting.current = true
+    try {
+      await indexing.mutateAsync(repository.id)
+      router.push(`/chat/${encodeURIComponent(repository.id)}`)
+    } catch {
+      // The mutation exposes the error beside the button for an accessible retry.
+    } finally {
+      submitting.current = false
+    }
+  }
+
   const owner = repository.owner?.trim() || "unknown"
   const name = repository.name?.trim() || "Untitled repository"
   const description = repository.description?.trim() || null
@@ -101,16 +122,27 @@ export function RepositoryCard({ repository, className }: RepositoryCardProps) {
           </div>
         </div>
         <CardAction>
-          <StatusBadge indexStatus={repository.indexStatus} />
+          <StatusBadge indexStatus={indexing.progress?.indexStatus ?? repository.indexStatus} />
         </CardAction>
       </CardHeader>
 
       <CardContent className="flex flex-1 flex-col gap-3">
         {descriptionNode}
         <LanguageDistribution languages={languages} />
+        {indexing.isError ? (
+          <p id={feedbackId} role="alert" className="break-words text-xs/relaxed text-destructive">
+            {getIndexingError(indexing.error)}
+          </p>
+        ) : indexing.isPending ? (
+          <p id={feedbackId} role="status" className="text-xs/relaxed text-muted-foreground">
+            {indexing.progress?.filesTotal
+              ? `${indexing.progress.filesProcessed.toLocaleString()} of ${indexing.progress.filesTotal.toLocaleString()} files processed. Large repositories may take a few minutes.`
+              : "Preparing repository indexing. This may take a few minutes."}
+          </p>
+        ) : null}
       </CardContent>
 
-      <CardFooter className="mt-auto justify-between gap-2">
+      <CardFooter className="mt-auto flex-wrap justify-between gap-2">
         <Badge
           variant="outline"
           className="min-w-0 max-w-[55%] shrink gap-1 font-mono text-[0.625rem] text-muted-foreground"
@@ -120,29 +152,49 @@ export function RepositoryCard({ repository, className }: RepositoryCardProps) {
           <span className="truncate">{defaultBranch}</span>
         </Badge>
 
-        {repository.htmlUrl ? (
-          <a
-            href={repository.htmlUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${repository.fullName} on GitHub (opens in a new tab)`}
-            className={buttonVariants({ variant: "outline", size: "sm" })}
-          >
-            <ExternalLinkIcon aria-hidden="true" />
-            GitHub
-          </a>
-        ) : (
+        <div className="flex flex-wrap items-center gap-2">
           <Button
-            variant="outline"
+            type="button"
             size="sm"
-            disabled
-            aria-label="GitHub link unavailable"
-            title="GitHub link unavailable"
+            className="min-h-11 min-w-20 sm:min-h-9"
+            onClick={handleIndex}
+            disabled={indexing.isPending || indexing.isSuccess}
+            aria-busy={indexing.isPending}
+            aria-describedby={indexing.isPending || indexing.isError ? feedbackId : undefined}
+            aria-label={`${indexing.isPending ? "Indexing" : "Index"} ${repository.fullName}`}
           >
-            <ExternalLinkIcon aria-hidden="true" />
-            GitHub
+            {indexing.isPending ? (
+              <LoaderCircleIcon aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
+            ) : (
+              <DatabaseIcon aria-hidden="true" />
+            )}
+            {indexing.isPending ? "Indexing…" : "Index"}
           </Button>
-        )}
+          {repository.htmlUrl ? (
+            <a
+              href={repository.htmlUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${repository.fullName} on GitHub (opens in a new tab)`}
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }), "min-h-11 sm:min-h-9")}
+            >
+              <ExternalLinkIcon aria-hidden="true" />
+              GitHub
+            </a>
+          ) : (
+            <Button
+              variant="outline"
+              size="sm"
+              className="min-h-11 sm:min-h-9"
+              disabled
+              aria-label="GitHub link unavailable"
+              title="GitHub link unavailable"
+            >
+              <ExternalLinkIcon aria-hidden="true" />
+              GitHub
+            </Button>
+          )}
+        </div>
       </CardFooter>
     </Card>
   )

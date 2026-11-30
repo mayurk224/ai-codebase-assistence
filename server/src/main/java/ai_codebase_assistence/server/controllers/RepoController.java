@@ -9,6 +9,7 @@ import ai_codebase_assistence.server.services.indexing.IndexingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.core.task.TaskRejectedException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -48,7 +49,13 @@ public class RepoController {
     public ResponseEntity<RepositoryResponse> index(@PathVariable UUID id) {
         UUID userId = currentUser.require().getId();
         Repository repo = indexingService.startIndexing(id, userId);
-        indexingService.indexAsync(id, userId);
-        return ResponseEntity.status(HttpStatus.ACCEPTED).body(repoService.toResponse(repo));
+        RepositoryResponse response = repoService.toResponse(repo);
+        try {
+            indexingService.indexAsync(id, userId);
+        } catch (TaskRejectedException exception) {
+            indexingService.markFailed(id, "Indexing is busy. Please try again shortly.");
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).build();
+        }
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
     }
 }
