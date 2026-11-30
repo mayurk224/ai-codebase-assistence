@@ -31,12 +31,28 @@ async function dashboard(page: Page, initial = repo) {
     token: 'test-csrf-token', headerName: 'X-CSRF-TOKEN',
   } }))
   await page.goto('/dashboard')
-  await expect(page.getByRole('button', { name: 'Index octocat/codebase', exact: true })).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByRole('button', {
+    name: initial.indexStatus === 'READY' ? 'Chat with octocat/codebase' : 'Index octocat/codebase', exact: true,
+  })).toBeVisible({ timeout: 15_000 })
 }
 
-test('authenticated POST starts once, shows progress, and redirects only after READY', async ({ page }) => {
+async function expectChatReady(page: Page) {
+  const chat = page.getByRole('button', { name: 'Chat with octocat/codebase', exact: true })
+  await expect(chat).toBeVisible({ timeout: 10_000 })
+  await expect(chat).toBeEnabled()
+  await expect(chat).toHaveText('Chat')
+  await expect(page.getByRole('button', { name: 'Index octocat/codebase', exact: true })).toHaveCount(0)
+  await expect(page).toHaveURL('/dashboard')
+  return chat
+}
+
+test('authenticated POST shows progress, then Chat without navigation until explicitly clicked', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
+  const chatRequests: string[] = []
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.startsWith('/chat/')) chatRequests.push(request.url())
+  })
   let posts = 0
   let started = false
   let ready = false
@@ -59,9 +75,24 @@ test('authenticated POST starts once, shows progress, and redirects only after R
   await expect(page.getByRole('button', { name: 'Indexing octocat/codebase' })).toBeDisabled()
   await expect(page.getByRole('status').filter({ hasText: '250 of 10,000' })).toBeVisible()
   await expect(page).toHaveURL('/dashboard')
+  await page.getByRole('group', { name: 'Filter repositories by indexing status' })
+    .getByRole('button', { name: 'Indexing', exact: true }).click()
   ready = true
-  await expect(page).toHaveURL(`/chat/${repo.id}`, { timeout: 25_000 })
+  const chat = await expectChatReady(page)
+  await expect(page.getByRole('status').filter({ hasText: 'Indexing complete' })).toBeVisible()
+  await page.waitForTimeout(2500)
+  await expect(page).toHaveURL('/dashboard')
+  expect(chatRequests).toEqual([])
   expect(posts).toBe(1)
+  // Completion keeps the card available under New, but an explicit filter
+  // change restores normal filtering of the now-ready repository.
+  const filters = page.getByRole('group', { name: 'Filter repositories by indexing status' })
+  await filters.getByRole('button', { name: 'Failed', exact: true }).click()
+  await expect(chat).toHaveCount(0)
+  await filters.getByRole('button', { name: 'Ready', exact: true }).click()
+  await expect(chat).toBeVisible()
+  await chat.click()
+  await expect(page).toHaveURL(`/chat/${repo.id}`, { timeout: 45_000 })
   expect(errors).toEqual([])
 })
 
@@ -99,11 +130,11 @@ test('lost POST response can resume an existing job without reposting', async ({
   await button.click()
   await expect(page.getByRole('button', { name: 'Indexing octocat/codebase' })).toBeDisabled()
   ready = true
-  await expect(page).toHaveURL(`/chat/${repo.id}`, { timeout: 25_000 })
+  await expectChatReady(page)
   expect(posts).toBe(1)
 })
 
-test('retry opens chat when a job completed after its POST response was lost', async ({ page }) => {
+test('retry offers Chat without navigating when the completed POST response was lost', async ({ page }) => {
   test.setTimeout(90_000)
   let ready = false
   let posts = 0
@@ -118,11 +149,11 @@ test('retry opens chat when a job completed after its POST response was lost', a
   await button.click()
   await expect(page.locator('p[role=alert]')).toContainText('Connection interrupted')
   await button.click()
-  await expect(page).toHaveURL(`/chat/${repo.id}`, { timeout: 45_000 })
+  await expectChatReady(page)
   expect(posts).toBe(1)
 })
 
-test('retry after a denied reindex does not treat an older index as new success', async ({ page }) => {
+test('an already indexed repository offers Chat on load and reload without another POST', async ({ page }) => {
   const oldStatus = status('READY')
   let posts = 0
   await page.route(`**/api/repos/${repo.id}/status`, route => route.fulfill({ json: oldStatus }))
@@ -131,14 +162,13 @@ test('retry after a denied reindex does not treat an older index as new success'
     return route.fulfill({ status: 403 })
   })
   await dashboard(page, { ...repo, indexStatus: 'READY', indexedAt: oldStatus.indexedAt })
-  const button = page.getByRole('button', { name: 'Index octocat/codebase', exact: true })
-  for (let attempt = 0; attempt < 2; attempt++) {
-    await button.click()
-    await expect(page.locator('p[role=alert]')).toContainText('not authorized')
-    await expect(button).toBeEnabled()
-  }
-  expect(posts).toBe(2)
-  await expect(page).toHaveURL('/dashboard')
+  await expectChatReady(page)
+  await page.reload()
+  const chat = await expectChatReady(page)
+  expect(posts).toBe(0)
+  await chat.focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(`/chat/${repo.id}`, { timeout: 45_000 })
 })
 
 test('a polling interruption restores controls and retry resumes monitoring', async ({ page }) => {
@@ -159,7 +189,7 @@ test('a polling interruption restores controls and retry resumes monitoring', as
   await page.getByRole('button', { name: 'Index octocat/codebase', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Indexing octocat/codebase' })).toBeDisabled()
   ready = true
-  await expect(page).toHaveURL(`/chat/${repo.id}`, { timeout: 25_000 })
+  await expectChatReady(page)
   expect(posts).toBe(0)
 })
 
@@ -184,7 +214,7 @@ test('another tab claiming the job resumes polling after conflict', async ({ pag
   await page.getByRole('button', { name: 'Index octocat/codebase', exact: true }).click()
   await expect(page.getByRole('status').filter({ hasText: 'files processed' })).toBeVisible()
   ready = true
-  await expect(page).toHaveURL(`/chat/${repo.id}`, { timeout: 25_000 })
+  await expectChatReady(page)
 })
 
 test('server indexing failure never redirects and can be retried', async ({ page }) => {
@@ -216,7 +246,7 @@ test('large jobs keep loading beyond the per-request timeout', async ({ page }) 
   await page.waitForTimeout(11_000)
   await expect(page.getByRole('button', { name: 'Indexing octocat/codebase' })).toBeDisabled()
   ready = true
-  await expect(page).toHaveURL(`/chat/${repo.id}`, { timeout: 25_000 })
+  await expectChatReady(page)
 })
 
 test('mobile loading feedback fits and remains disabled during indexing', async ({ page }) => {
@@ -231,6 +261,44 @@ test('mobile loading feedback fits and remains disabled during indexing', async 
 })
 
 for (const width of [320, 390, 768, 1024, 1440]) {
+  test(`indexing becomes Chat without navigation at ${width}px until activated`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    if (width === 390) await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+    let started = false
+    let ready = false
+    let posts = 0
+    await page.route(`**/api/repos/${repo.id}/status`, route => route.fulfill({
+      json: status(ready ? 'READY' : started ? 'INDEXING' : 'PENDING', 250),
+    }))
+    await page.route(`**/api/repos/${repo.id}/index`, route => {
+      started = true
+      posts++
+      return route.fulfill({ status: 202, json: { ...repo, indexStatus: 'INDEXING', filesTotal: 10_000, filesProcessed: 250 } })
+    })
+    await dashboard(page)
+    await page.getByRole('button', { name: 'Index octocat/codebase', exact: true }).click()
+    await expect(page.getByRole('button', { name: 'Indexing octocat/codebase' })).toBeDisabled()
+    await expect(page.getByRole('status').filter({ hasText: '250 of 10,000' })).toBeVisible()
+    await expect(page).toHaveURL('/dashboard')
+    ready = true
+    const chat = await expectChatReady(page)
+    const cardBox = (await page.locator('[data-slot="card"]').filter({ has: chat }).boundingBox())!
+    const chatBox = (await chat.boundingBox())!
+    expect(chatBox.x).toBeGreaterThanOrEqual(cardBox.x)
+    expect(chatBox.x + chatBox.width).toBeLessThanOrEqual(cardBox.x + cardBox.width)
+    expect(chatBox.height).toBeGreaterThanOrEqual(36)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+    await page.screenshot({ path: `test-results/chat-ready-${width}.png`, fullPage: true })
+    if (width === 390) {
+      await chat.focus()
+      await page.keyboard.press('Space')
+    } else {
+      await chat.click()
+    }
+    await expect(page).toHaveURL(`/chat/${repo.id}`, { timeout: 45_000 })
+    expect(posts).toBe(1)
+  })
+
   test(`card actions fit at ${width}px including error feedback`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.route(`**/api/repos/${repo.id}/status`, route => route.fulfill({ json: status('PENDING') }))

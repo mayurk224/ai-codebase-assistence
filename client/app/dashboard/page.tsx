@@ -32,10 +32,21 @@ export default function Page() {
   const { data: repositories, isPending, isError, error, isFetching, refetch } =
     useRepos()
   const refreshRepos = useRefreshRepos()
-  const indexingRepoIds = useMutationState({
-    filters: { mutationKey: ["repos", "index"], status: "pending" },
-    select: (mutation) => mutation.state.variables as string,
+  const indexingMutations = useMutationState({
+    filters: { mutationKey: ["repos", "index"] },
+    select: (mutation) => ({
+      id: mutation.mutationId,
+      repoId: mutation.state.variables as string,
+      status: mutation.state.status,
+    }),
   })
+  const [dismissedCompletions, setDismissedCompletions] = React.useState(() =>
+    new Set(indexingMutations.filter((mutation) => mutation.status === "success")
+      .map((mutation) => mutation.id)))
+  const indexingRepoIds = React.useMemo(() => indexingMutations
+    .filter((mutation) => mutation.status === "pending" ||
+      (mutation.status === "success" && !dismissedCompletions.has(mutation.id)))
+    .map((mutation) => mutation.repoId), [indexingMutations, dismissedCompletions])
 
   const [search, setSearch] = React.useState("")
   const [visibility, setVisibility] =
@@ -50,8 +61,8 @@ export default function Page() {
       if (visibility === "public" && repository.isPrivate) return false
       if (visibility === "private" && !repository.isPrivate) return false
 
-      // Keep the active card mounted as its status changes, so its polling and
-      // completion redirect survive a status filter such as "Not indexed".
+      // Keep active and newly completed cards visible so users can choose Chat
+      // even under "New" or "Indexing". An explicit filter change clears this.
       if (status !== "all" && getRepositoryStatus(repository.indexStatus) !== status &&
           !indexingRepoIds.includes(repository.id)) {
         return false
@@ -93,7 +104,12 @@ export default function Page() {
             visibility={visibility}
             onVisibilityChange={setVisibility}
             status={status}
-            onStatusChange={setStatus}
+            onStatusChange={(value) => {
+              setDismissedCompletions(new Set(indexingMutations
+                .filter((mutation) => mutation.status === "success")
+                .map((mutation) => mutation.id)))
+              setStatus(value)
+            }}
           />
         </header>
 
