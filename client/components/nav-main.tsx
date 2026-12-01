@@ -1,68 +1,47 @@
 "use client"
 
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+
 import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
+  useSidebar,
 } from "@/components/ui/sidebar"
-import { ChevronRightIcon } from "lucide-react"
+import { type DashboardNavItem, isDashboardNavActive } from "@/lib/dashboard-nav"
 
-export function NavMain({
-  items,
-}: {
-  items: {
-    title: string
-    url: string
-    icon?: React.ReactNode
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
-  }[]
-}) {
+export function NavMain({ items, label }: { items: DashboardNavItem[]; label: string }) {
+  const pathname = usePathname()
+  const { setOpenMobile } = useSidebar()
+
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
-      <SidebarMenu>
-        {items.map((item) => (
-          <Collapsible
-            key={item.title}
-            defaultOpen={item.isActive}
-            className="group/collapsible"
-            render={<SidebarMenuItem />}
-          >
-            <CollapsibleTrigger
-              render={<SidebarMenuButton tooltip={item.title} />}
-            >
-              {item.icon}
-              <span>{item.title}</span>
-              <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-              <SidebarMenuSub>
-                {item.items?.map((subItem) => (
-                  <SidebarMenuSubItem key={subItem.title}>
-                    <SidebarMenuSubButton render={<a href={subItem.url} />}>
-                      <span>{subItem.title}</span>
-                    </SidebarMenuSubButton>
-                  </SidebarMenuSubItem>
-                ))}
-              </SidebarMenuSub>
-            </CollapsibleContent>
-          </Collapsible>
-        ))}
-      </SidebarMenu>
+      <SidebarGroupLabel>{label}</SidebarGroupLabel>
+      <nav aria-label="Dashboard navigation">
+        <SidebarMenu>
+          {items.map(({ title, href, icon: Icon, exact }) => {
+            const isActive = isDashboardNavActive(pathname, href, exact)
+
+            return (
+              <SidebarMenuItem key={href}>
+                <SidebarMenuButton
+                  tooltip={title}
+                  isActive={isActive}
+                  aria-label={title}
+                  aria-current={isActive ? "page" : undefined}
+                  render={<Link href={href} onNavigate={() => setOpenMobile(false)} />}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{title}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )
+          })}
+        </SidebarMenu>
+      </nav>
     </SidebarGroup>
   )
 }

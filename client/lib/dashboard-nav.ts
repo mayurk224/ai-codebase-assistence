@@ -1,6 +1,5 @@
-import { ReactNode } from "react";
 import {
-    Folder,
+    FolderGit2,
     LayoutGrid,
     Settings,
     type LucideIcon
@@ -29,9 +28,9 @@ export const dashboardNavGroups: DashboardNavGroup[] = [
                 icon: LayoutGrid,
             },
             {
-                title: "Repository",
-                href: "/dashboard/repository",
-                icon: Folder,
+                title: "Repositories",
+                href: "/dashboard/repositories",
+                icon: FolderGit2,
             },
             {
                 title: "Settings",
@@ -47,6 +46,8 @@ export function isDashboardNavActive(
     href: string,
     exact = false
 ) {
+    // The original dashboard URL remains the repository landing page.
+    if (pathname === "/dashboard" && href === "/dashboard/repositories") return true;
     if (exact) {
         return pathname === href;
     }

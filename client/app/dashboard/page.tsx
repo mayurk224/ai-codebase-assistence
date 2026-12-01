@@ -3,7 +3,6 @@
 import * as React from "react"
 import { FolderGit2, RefreshCwIcon, SearchX, TriangleAlert } from "lucide-react"
 
-import { AppSidebar } from "@/components/app-sidebar"
 import { RepositoriesFilters } from "@/components/repositories/repositories-filters"
 import { RepositoriesHeader } from "@/components/repositories/repositories-header"
 import { RepositoryCard } from "@/components/repositories/repository-card"
@@ -20,7 +19,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { useRefreshRepos, useRepos } from "@/hooks/use-repo"
 
 const SKELETON_COUNT = 6
@@ -68,111 +66,108 @@ export default function Page() {
   }
 
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset className="min-w-0">
-        <header className="flex shrink-0 flex-col gap-4 px-4 py-4 sm:px-6">
-          <RepositoriesHeader
-            repositoryCount={repositories?.length ?? 0}
-            isLoading={isPending}
-            search={search}
-            onSearchChange={setSearch}
-            onSync={() => refreshRepos.mutate()}
-            isSyncing={refreshRepos.isPending}
-          />
-          <RepositoriesFilters
-            visibility={visibility}
-            onVisibilityChange={setVisibility}
-            status={status}
-            onStatusChange={setStatus}
-          />
-        </header>
+    <>
+      <header className="flex shrink-0 flex-col gap-4 px-4 py-4 sm:px-6">
+        <RepositoriesHeader
+          repositoryCount={repositories?.length ?? 0}
+          isLoading={isPending}
+          search={search}
+          onSearchChange={setSearch}
+          onSync={() => refreshRepos.mutate()}
+          isSyncing={refreshRepos.isPending}
+        />
+        <RepositoriesFilters
+          visibility={visibility}
+          onVisibilityChange={setVisibility}
+          status={status}
+          onStatusChange={setStatus}
+        />
+      </header>
 
-        <div className="flex flex-1 flex-col gap-4 p-4 sm:px-6">
-          {isError ? (
-            <Empty className="flex-1 border">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <TriangleAlert aria-hidden="true" />
-                </EmptyMedia>
-                <EmptyTitle>Couldn&apos;t load repositories</EmptyTitle>
-                <EmptyDescription>
-                  {error instanceof Error
-                    ? error.message
-                    : "Something went wrong while loading your repositories."}
-                </EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <Button onClick={() => refetch()} disabled={isFetching}>
+      <div className="flex flex-1 flex-col gap-4 p-4 sm:px-6">
+        {isError ? (
+          <Empty className="flex-1 border">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <TriangleAlert aria-hidden="true" />
+              </EmptyMedia>
+              <EmptyTitle>Couldn&apos;t load repositories</EmptyTitle>
+              <EmptyDescription>
+                {error instanceof Error
+                  ? error.message
+                  : "Something went wrong while loading your repositories."}
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button onClick={() => refetch()} disabled={isFetching}>
+                <RefreshCwIcon
+                  className={isFetching ? "animate-spin" : undefined}
+                  aria-hidden="true"
+                />
+                Retry
+              </Button>
+            </EmptyContent>
+          </Empty>
+        ) : isPending ? (
+          <div
+            role="status"
+            aria-busy="true"
+            aria-label="Loading repositories"
+            className={GRID_CLASSES}
+          >
+            <span className="sr-only">Loading repositories…</span>
+            {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+              <RepositoryCardSkeleton key={index} />
+            ))}
+          </div>
+        ) : filteredRepositories.length === 0 ? (
+          <Empty className="flex-1 border">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                {hasActiveFilters ? (
+                  <SearchX aria-hidden="true" />
+                ) : (
+                  <FolderGit2 aria-hidden="true" />
+                )}
+              </EmptyMedia>
+              <EmptyTitle>
+                {hasActiveFilters
+                  ? "No repositories match your filters"
+                  : "No repositories yet"}
+              </EmptyTitle>
+              <EmptyDescription>
+                {hasActiveFilters
+                  ? "Try a different search term or clear the visibility and status filters."
+                  : "Sync your GitHub account to load repositories."}
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              {hasActiveFilters ? (
+                <Button variant="outline" onClick={clearFilters}>
+                  Clear filters
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => refreshRepos.mutate()}
+                  disabled={refreshRepos.isPending}
+                >
                   <RefreshCwIcon
-                    className={isFetching ? "animate-spin" : undefined}
+                    className={refreshRepos.isPending ? "animate-spin" : undefined}
                     aria-hidden="true"
                   />
-                  Retry
+                  Sync repositories
                 </Button>
-              </EmptyContent>
-            </Empty>
-          ) : isPending ? (
-            <div
-              role="status"
-              aria-busy="true"
-              aria-label="Loading repositories"
-              className={GRID_CLASSES}
-            >
-              <span className="sr-only">Loading repositories…</span>
-              {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-                <RepositoryCardSkeleton key={index} />
-              ))}
-            </div>
-          ) : filteredRepositories.length === 0 ? (
-            <Empty className="flex-1 border">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  {hasActiveFilters ? (
-                    <SearchX aria-hidden="true" />
-                  ) : (
-                    <FolderGit2 aria-hidden="true" />
-                  )}
-                </EmptyMedia>
-                <EmptyTitle>
-                  {hasActiveFilters
-                    ? "No repositories match your filters"
-                    : "No repositories yet"}
-                </EmptyTitle>
-                <EmptyDescription>
-                  {hasActiveFilters
-                    ? "Try a different search term or clear the visibility and status filters."
-                    : "Sync your GitHub account to load repositories."}
-                </EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                {hasActiveFilters ? (
-                  <Button variant="outline" onClick={clearFilters}>
-                    Clear filters
-                  </Button>
-                ) : (
-                  <Button
-                    onClick={() => refreshRepos.mutate()}
-                    disabled={refreshRepos.isPending}
-                  >
-                    <RefreshCwIcon
-                      className={refreshRepos.isPending ? "animate-spin" : undefined}
-                      aria-hidden="true"
-                    />
-                    Sync repositories
-                  </Button>
-                )}
-              </EmptyContent>
-            </Empty>
-          ) : (
-            <div className={GRID_CLASSES}>
-              {filteredRepositories.map((repository) => (
-                <RepositoryCard key={repository.id} repository={repository} />
-              ))}
-            </div>
-          )}
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+              )}
+            </EmptyContent>
+          </Empty>
+        ) : (
+          <div className={GRID_CLASSES}>
+            {filteredRepositories.map((repository) => (
+              <RepositoryCard key={repository.id} repository={repository} />
+            ))}
+          </div>
+        )}
+      </div>
+    </>
   )
 }
