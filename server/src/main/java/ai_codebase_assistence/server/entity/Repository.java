@@ -65,6 +65,12 @@ public class Repository {
     @Column(name = "files_processed", nullable = false)
     private int filesProcessed;
 
+    @Column(name = "current_file", length = 4096)
+    private String currentFile;
+
+    @Column(name = "indexing_stage")
+    private String indexingStage;
+
     @Column(name = "error_message", length = 2000)
     private String errorMessage;
 

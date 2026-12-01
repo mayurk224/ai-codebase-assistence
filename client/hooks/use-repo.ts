@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { api, ApiError, type IndexStatusResponse, type Repository } from "@/lib/api";
 import { queryKeys } from "@/hooks/query-keys";
@@ -54,107 +54,91 @@ export function useRepos() {
 export function useRepository(repoId: string) {
     return useQuery({
         queryKey: queryKeys.repos.detail(repoId),
-        queryFn: () => api.getRepo(repoId),
+        queryFn: async ({ signal }) => {
+            const repository = await api.getRepo(repoId, signal);
+            if (repository.id !== repoId) throw new Error("Unexpected repository. Refresh and try again.");
+            return repository;
+        },
         enabled: Boolean(repoId),
-        refetchInterval: (query) =>
-            query.state.data?.indexStatus === "INDEXING" ? INDEXING_POLL_MS : false,
+        retry: false,
+        networkMode: "always",
     });
 }
 
 export function useIndexStatus(repoId: string, enabled = false) {
+    const queryClient = useQueryClient();
     return useQuery({
         queryKey: queryKeys.repos.status(repoId),
-        queryFn: () => api.indexStatus(repoId),
+        queryFn: async ({ signal }) => {
+            const status = await api.indexStatus(repoId, signal);
+            if (status.repositoryId !== repoId) throw new Error("Unexpected repository status. Refresh and try again.");
+            const current = queryClient.getQueryData<Repository>(queryKeys.repos.detail(repoId));
+            if (current) {
+                const updated = applyIndexStatus(current, status);
+                queryClient.setQueryData(queryKeys.repos.detail(repoId), updated);
+                updateRepoInListCache(queryClient, updated);
+            }
+            return status;
+        },
         enabled: Boolean(repoId) && enabled,
-        refetchInterval: (query) =>
-            query.state.data?.indexStatus === "INDEXING" ? 1500 : false,
-
+        retry: false,
+        networkMode: "always",
+        // Stop on transport failure and offer an explicit reconnect. Never unlock
+        // chat from stale READY data after a failed status check.
+        refetchInterval: (query) => !query.state.error &&
+            ["PENDING", "INDEXING"].includes(query.state.data?.indexStatus ?? "")
+            ? INDEXING_POLL_MS : false,
     });
 }
 
 export function useStartIndexing() {
     const queryClient = useQueryClient();
-    const controller = useRef<AbortController | null>(null);
-    const monitoredRepo = useRef<string | null>(null);
-    const previousIndexedAt = useRef<string | null | undefined>(undefined);
-    const [progress, setProgress] = useState<IndexStatusResponse | null>(null);
-
-    useEffect(() => () => controller.current?.abort(), []);
-
-    const mutation = useMutation({
+    return useMutation({
         mutationKey: ["repos", "index"],
         retry: false,
         networkMode: "always",
         mutationFn: async (repoId: string) => {
-            controller.current?.abort();
-            const request = new AbortController();
-            controller.current = request;
-            const { signal } = request;
-            setProgress(null);
-
-            const publish = (status: IndexStatusResponse) => {
-                if (status.repositoryId !== repoId) {
-                    throw new Error("The server returned an unexpected repository. Please refresh and try again.");
-                }
-                setProgress(status);
-                queryClient.setQueryData(queryKeys.repos.status(repoId), status);
-                const current =
-                    queryClient.getQueryData<Repository>(queryKeys.repos.detail(repoId)) ??
-                    queryClient.getQueryData<Repository[]>(queryKeys.repos.list())
-                        ?.find((repo) => repo.id === repoId);
-
-                if (current) {
-                    const updated = applyIndexStatus(current, status);
-                    queryClient.setQueryData(queryKeys.repos.detail(repoId), updated);
-                    updateRepoInListCache(queryClient, updated);
-                }
-            };
-
-            // A lost POST response may still have started a job. Check before
-            // submitting again so Retry resumes monitoring that job safely.
-            let status = await api.indexStatus(repoId, signal);
-            if (status.indexStatus !== "INDEXING" &&
-                !(status.indexStatus === "READY" && monitoredRepo.current === repoId &&
-                    status.indexedAt !== previousIndexedAt.current)) {
+            // Check again before POST: a lost response or another tab may have
+            // already started or completed the job.
+            let status = await api.indexStatus(repoId);
+            if (status.repositoryId !== repoId) throw new Error("Unexpected repository status. Refresh and try again.");
+            if (!["READY", "INDEXING"].includes(status.indexStatus)) {
                 try {
-                    monitoredRepo.current = repoId;
-                    previousIndexedAt.current = status.indexedAt;
-                    const repo = await api.startIndex(repoId, signal);
+                    const repo = await api.startIndex(repoId);
                     status = { ...repo, repositoryId: repo.id };
                 } catch (error) {
-                    // Another tab may have claimed the repository meanwhile.
                     if (!(error instanceof ApiError) || error.status !== 409) throw error;
-                    status = await api.indexStatus(repoId, signal);
-                    if (status.indexStatus !== "INDEXING") throw error;
+                    status = await api.indexStatus(repoId);
+                    if (!["READY", "INDEXING"].includes(status.indexStatus)) throw error;
                 }
             }
-            monitoredRepo.current = repoId;
-            while (true) {
-                signal.throwIfAborted();
-                publish(status);
-                if (status.indexStatus === "READY") return status;
-                if (status.indexStatus === "FAILED") {
-                    throw new Error("Repository indexing failed. Check your GitHub access and try again.");
-                }
-                if (status.indexStatus !== "INDEXING") {
-                    throw new Error("Indexing did not start. Please try again.");
-                }
-                // Bound each HTTP request, not the whole job: large repositories
-                // may legitimately take much longer than the request timeout.
-                await new Promise<void>((resolve, reject) => {
-                    const abort = () => { clearTimeout(timer); reject(signal.reason); };
-                    const timer = setTimeout(() => {
-                        signal.removeEventListener("abort", abort);
-                        resolve();
-                    }, INDEXING_POLL_MS);
-                    signal.addEventListener("abort", abort, { once: true });
-                    if (signal.aborted) abort();
-                });
-                status = await api.indexStatus(repoId, signal);
+            if (status.repositoryId !== repoId) throw new Error("Unexpected repository status. Refresh and try again.");
+            if (status.indexStatus === "PENDING") throw new Error("Indexing did not start. Please try again.");
+            queryClient.setQueryData(queryKeys.repos.status(repoId), status);
+            const current = queryClient.getQueryData<Repository>(queryKeys.repos.detail(repoId));
+            if (current) {
+                const updated = applyIndexStatus(current, status);
+                queryClient.setQueryData(queryKeys.repos.detail(repoId), updated);
+                updateRepoInListCache(queryClient, updated);
             }
+            return status;
         },
     });
-    return { ...mutation, progress };
+}
+
+export function useRepositoryIndexing(repoId: string) {
+    const repository = useRepository(repoId);
+    const indexing = useStartIndexing();
+    const status = useIndexStatus(repoId, Boolean(repository.data) && !indexing.isPending && !indexing.isError);
+    const attempted = useRef(false);
+    const { mutate } = indexing;
+    useEffect(() => {
+        if (status.data?.indexStatus === "PENDING" && !status.isFetching && !status.isError && !attempted.current) {
+            attempted.current = true;
+            mutate(repoId);
+        }
+    }, [repoId, status.data?.indexStatus, status.isFetching, status.isError, mutate]);
+    return { repository, indexing, status };
 }
 
 export function getIndexingError(error: unknown): string {

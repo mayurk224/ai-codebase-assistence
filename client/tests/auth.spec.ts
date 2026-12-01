@@ -4,6 +4,11 @@ import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server'
 import { proxy, config } from '../proxy'
 import { AUTH_COOKIE, AUTH_RETURN_PATH, resolveNextPath } from '../lib/auth'
 
+// Authentication tests should not contact a running backend while the dashboard mounts.
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/repos?*', route => route.fulfill({ json: [] }))
+})
+
 const user = {
   id: '1', githubId: 123, githubUsername: 'octocat',
   displayName: 'Dashboard User', avatarUrl: null,

@@ -7,6 +7,8 @@ public record ChatSessionResponse(
         UUID id,
         UUID repositoryId,
         String title,
-        Instant createdAt
+        Instant createdAt,
+        String lastMessagePreview,
+        Instant lastMessageAt
 ) {
 }

@@ -18,6 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.List;
+import java.util.Comparator;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.UUID;
 
 @Service
@@ -63,10 +66,16 @@ public class ChatService {
     @Transactional(readOnly = true)
     public List<ChatSessionResponse> listSessions(UUID userId, UUID repositoryId) {
         repoService.requireOwned(repositoryId, userId);
-        return chatSessionRepository
-                .findByUserIdAndRepositoryIdOrderByCreatedAtDesc(userId, repositoryId)
-                .stream()
-                .map(this::toSessionResponse)
+        var sessions = chatSessionRepository.findByUserIdAndRepositoryIdOrderByCreatedAtDesc(userId, repositoryId);
+        if (sessions.isEmpty()) return List.of();
+        // Fetch one latest row per conversation in one query, rather than loading
+        // every transcript just to render the history sidebar.
+        var latest = chatMessageRepository.findLatestBySessionIds(sessions.stream().map(ChatSession::getId).toList())
+                .stream().collect(Collectors.toMap(ChatMessage::getSessionId, Function.identity(),
+                        (first, second) -> first.getId().compareTo(second.getId()) > 0 ? first : second));
+        return sessions.stream().map(session -> toSessionResponse(session, latest.get(session.getId())))
+                .sorted(Comparator.comparing((ChatSessionResponse response) ->
+                        response.lastMessageAt() != null ? response.lastMessageAt() : response.createdAt()).reversed())
                 .toList();
     }
 
@@ -112,8 +121,14 @@ public class ChatService {
     }
 
     private ChatSessionResponse toSessionResponse(ChatSession session) {
+        return toSessionResponse(session, null);
+    }
+
+    private ChatSessionResponse toSessionResponse(ChatSession session, ChatMessage latest) {
+        String preview = latest == null ? null : latest.getContent().replaceAll("\\s+", " ").strip();
+        if (preview != null && preview.length() > 160) preview = preview.substring(0, 160);
         return new ChatSessionResponse(session.getId(), session.getRepositoryId(),
-                session.getTitle(), session.getCreatedAt());
+                session.getTitle(), session.getCreatedAt(), preview, latest == null ? null : latest.getCreatedAt());
     }
 
     private ChatMessageResponse toMessageResponse(ChatMessage message) {

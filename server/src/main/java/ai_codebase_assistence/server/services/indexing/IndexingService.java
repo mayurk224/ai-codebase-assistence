@@ -32,7 +32,6 @@ import java.util.UUID;
 @Slf4j
 public class IndexingService {
     private static final int VECTOR_BATCH_SIZE = 32;
-    private static final int PROGRESS_EVERY_N_FILES = 5;
 
     private final RepoRepository repoRepository;
     private final UserService userService;
@@ -55,6 +54,8 @@ public class IndexingService {
         }
 
         repo.setIndexStatus(IndexStatus.INDEXING);
+        repo.setIndexingStage("DISCOVERING");
+        repo.setCurrentFile(null);
         repo.setFilesProcessed(0);
         repo.setFilesTotal(0);
         repo.setChunkCount(0);
@@ -90,13 +91,15 @@ public class IndexingService {
                 token, repo.getOwner(), repo.getName(), repo.getDefaultBranch());
         List<String> filePaths = listIndexableFiles(tree);
 
-        updateProgress(repoId, filePaths.size(), 0, 0, IndexStatus.INDEXING, null);
+        updateProgress(repoId, filePaths.size(), 0, 0, null, "PROCESSING");
 
         List<Document> batch = new ArrayList<>();
         int processed = 0;
         int totalChunks = 0;
 
         for (String path : filePaths) {
+            // Publish before fetching/embedding so even one slow file is visible.
+            updateProgress(repoId, filePaths.size(), processed, totalChunks, path, "PROCESSING");
             String content = githubApiClient.getFileContent(
                     token, repo.getOwner(), repo.getName(), path, repo.getDefaultBranch());
             List<Document> chunks = codeChunker.chunkFile(repoId.toString(), path, content);
@@ -109,13 +112,12 @@ public class IndexingService {
             }
             totalChunks += chunks.size();
             processed++;
-            if (processed % PROGRESS_EVERY_N_FILES == 0 || processed == filePaths.size()) {
-                updateProgress(repoId, filePaths.size(), processed, totalChunks, IndexStatus.INDEXING, null);
-            }
+            updateProgress(repoId, filePaths.size(), processed, totalChunks, path, "PROCESSING");
 
             rateLimiter.pause();
         }
 
+        updateProgress(repoId, filePaths.size(), processed, totalChunks, null, "FINALIZING");
         if (!batch.isEmpty()) {
             vectorStore.add(List.copyOf(batch));
         }
@@ -152,14 +154,15 @@ public class IndexingService {
             int total,
             int processed,
             int chunks,
-            IndexStatus status,
-            String error) {
+            String currentFile,
+            String stage) {
         repoRepository.findById(repoId).ifPresent(repo -> {
             repo.setFilesTotal(total);
             repo.setFilesProcessed(processed);
             repo.setChunkCount(chunks);
-            repo.setIndexStatus(status);
-            repo.setErrorMessage(error);
+            repo.setIndexStatus(IndexStatus.INDEXING);
+            repo.setCurrentFile(currentFile);
+            repo.setIndexingStage(stage);
             repo.setUpdatedAt(Instant.now());
             repoRepository.save(repo);
         });
@@ -169,6 +172,8 @@ public class IndexingService {
     protected void markReady(UUID repoId, int totalFiles, int processedFiles, int totalChunks, String fullName) {
         repoRepository.findById(repoId).ifPresent(repo -> {
             repo.setIndexStatus(IndexStatus.READY);
+            repo.setIndexingStage("COMPLETE");
+            repo.setCurrentFile(null);
             repo.setFilesTotal(totalFiles);
             repo.setFilesProcessed(processedFiles);
             repo.setChunkCount(totalChunks);
@@ -185,6 +190,7 @@ public class IndexingService {
     public void markFailed(UUID repoId, String message) {
         repoRepository.findById(repoId).ifPresent(repo -> {
             repo.setIndexStatus(IndexStatus.FAILED);
+            repo.setIndexingStage("FAILED");
             repo.setErrorMessage(message != null && message.length() > 2000
                     ? message.substring(0, 2000)
                     : message);

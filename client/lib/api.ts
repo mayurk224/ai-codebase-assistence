@@ -35,7 +35,33 @@ export type IndexStatusResponse = {
     chunkCount: number;
     indexedAt: string | null;
     errorMessage: string | null;
+    currentFile?: string | null;
+    indexingStage?: "DISCOVERING" | "PROCESSING" | "FINALIZING" | "COMPLETE" | "FAILED" | null;
 }
+
+export type ChatSession = {
+    id: string;
+    repositoryId: string;
+    title: string;
+    createdAt: string;
+    lastMessagePreview?: string | null;
+    lastMessageAt?: string | null;
+}
+
+export type Citation = {
+    filePath: string;
+    startLine: number | null;
+    endLine: number | null;
+    language: string | null;
+}
+
+export type ChatMessage = {
+    id: string;
+    role: "USER" | "ASSISTANT";
+    content: string;
+    citations: Citation[];
+    createdAt: string;
+};
 
 export class ApiError extends Error {
     status: number;
@@ -127,11 +153,12 @@ export const api = {
     logout: () => apiFetch<void>("/api/auth/logout", {
         method: "POST",
     }),
-    listRepos:(refresh = true) => apiFetch<Repository[]>("/api/repos?refresh=" + refresh, {
+    listRepos: (refresh = true) => apiFetch<Repository[]>("/api/repos?refresh=" + refresh, {
         method: "GET",
     }),
-    getRepo:(id: string) => apiFetch<Repository>(`/api/repos/${id}`, {
+    getRepo: (id: string, signal?: AbortSignal) => apiFetch<Repository>(`/api/repos/${encodeURIComponent(id)}`, {
         method: "GET",
+        signal,
     }),
     startIndex: async (id: string, signal?: AbortSignal) => {
         // Resolve owner, branch and file selection on the server from the owned ID.
@@ -143,8 +170,28 @@ export const api = {
             signal,
         });
     },
-    indexStatus:(id: string, signal?: AbortSignal) => apiFetch<IndexStatusResponse>(`/api/repos/${encodeURIComponent(id)}/status`, {
+    indexStatus: (id: string, signal?: AbortSignal) => apiFetch<IndexStatusResponse>(`/api/repos/${encodeURIComponent(id)}/status`, {
         method: "GET",
         signal,
     }),
+    createSession: async (repositoryId: string, title?: string, signal?: AbortSignal) => {
+        const headers = await csrfHeaders(signal);
+        return apiFetch<ChatSession>("/api/chat/sessions", {
+            method: "POST",
+            body: JSON.stringify({ repositoryId, title }),
+            headers,
+            signal,
+        });
+    },
+    listSessions: (repositoryId: string, signal?: AbortSignal) =>
+        apiFetch<ChatSession[]>(
+            `/api/chat/sessions?repositoryId=${encodeURIComponent(repositoryId)}`, { signal }
+        ),
+    getMessages: (sessionId: string, signal?: AbortSignal) =>
+        apiFetch<ChatMessage[]>(`/api/chat/sessions/${encodeURIComponent(sessionId)}`, { signal }),
+}
+
+export async function csrfHeaders(signal?: AbortSignal): Promise<Record<string, string>> {
+    const csrf = await apiFetch<{ token: string; headerName: string }>("/api/auth/csrf", { signal });
+    return { [csrf.headerName]: csrf.token };
 }

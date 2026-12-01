@@ -1,8 +1,7 @@
 "use client"
 
-import { useId, useRef } from "react"
 import { useRouter } from "next/navigation"
-import { DatabaseIcon, ExternalLinkIcon, GitBranchIcon, LoaderCircleIcon, LockIcon, MessageCircleIcon } from "lucide-react"
+import { DatabaseIcon, ExternalLinkIcon, GitBranchIcon, LockIcon, MessageCircleIcon } from "lucide-react"
 import { cn } from "cn"
 
 import type { Repository } from "@/lib/api"
@@ -27,7 +26,6 @@ import {
 } from "@/components/repositories/language-distribution"
 import { LanguageIcon } from "@/components/repositories/language-icon"
 import { StatusBadge } from "@/components/repositories/status-badge"
-import { getIndexingError, useStartIndexing } from "@/hooks/use-repo"
 
 /** Descriptions longer than this are clamped and previewed on hover. */
 const DESCRIPTION_TRUNCATE_THRESHOLD = 120
@@ -47,23 +45,8 @@ function toLanguageStats(language: string | null): LanguageStat[] {
 
 export function RepositoryCard({ repository, className }: RepositoryCardProps) {
   const router = useRouter()
-  const indexing = useStartIndexing()
-  const submitting = useRef(false)
-  const feedbackId = useId()
-  const isReady = !indexing.isPending &&
-    (indexing.isSuccess || repository.indexStatus === "READY")
-
-  async function handleIndex() {
-    if (submitting.current) return
-    submitting.current = true
-    try {
-      await indexing.mutateAsync(repository.id)
-    } catch {
-      // The mutation exposes the error beside the button for an accessible retry.
-    } finally {
-      submitting.current = false
-    }
-  }
+  const isReady = repository.indexStatus === "READY"
+  const isIndexing = repository.indexStatus === "INDEXING"
 
   const owner = repository.owner?.trim() || "unknown"
   const name = repository.name?.trim() || "Untitled repository"
@@ -123,28 +106,14 @@ export function RepositoryCard({ repository, className }: RepositoryCardProps) {
           </div>
         </div>
         <CardAction>
-          <StatusBadge indexStatus={indexing.progress?.indexStatus ?? repository.indexStatus} />
+          <StatusBadge indexStatus={repository.indexStatus} />
         </CardAction>
       </CardHeader>
 
       <CardContent className="flex flex-1 flex-col gap-3">
         {descriptionNode}
         <LanguageDistribution languages={languages} />
-        {indexing.isError ? (
-          <p id={feedbackId} role="alert" className="break-words text-xs/relaxed text-destructive">
-            {getIndexingError(indexing.error)}
-          </p>
-        ) : indexing.isPending ? (
-          <p id={feedbackId} role="status" className="text-xs/relaxed text-muted-foreground">
-            {indexing.progress?.filesTotal
-              ? `${indexing.progress.filesProcessed.toLocaleString()} of ${indexing.progress.filesTotal.toLocaleString()} files processed. Large repositories may take a few minutes.`
-              : "Preparing repository indexing. This may take a few minutes."}
-          </p>
-        ) : indexing.isSuccess ? (
-          <p id={feedbackId} role="status" className="text-xs/relaxed text-muted-foreground">
-            Indexing complete. Your repository is ready to chat.
-          </p>
-        ) : null}
+
       </CardContent>
 
       <CardFooter className="mt-auto flex-wrap justify-between gap-2">
@@ -162,22 +131,11 @@ export function RepositoryCard({ repository, className }: RepositoryCardProps) {
             type="button"
             size="sm"
             className="min-h-11 min-w-20 sm:min-h-9"
-            onClick={isReady
-              ? () => router.push(`/chat/${encodeURIComponent(repository.id)}`)
-              : handleIndex}
-            disabled={indexing.isPending}
-            aria-busy={indexing.isPending}
-            aria-describedby={indexing.isPending || indexing.isError || indexing.isSuccess ? feedbackId : undefined}
-            aria-label={`${isReady ? "Chat with" : indexing.isPending ? "Indexing" : "Index"} ${repository.fullName}`}
+            onClick={() => router.push(`/chat/${encodeURIComponent(repository.id)}`)}
+            aria-label={`${isReady ? "Chat with" : isIndexing ? "View progress for" : "Index"} ${repository.fullName}`}
           >
-            {indexing.isPending ? (
-              <LoaderCircleIcon aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
-            ) : isReady ? (
-              <MessageCircleIcon aria-hidden="true" />
-            ) : (
-              <DatabaseIcon aria-hidden="true" />
-            )}
-            {isReady ? "Chat" : indexing.isPending ? "Indexing…" : "Index"}
+            {isReady ? <MessageCircleIcon aria-hidden="true" /> : <DatabaseIcon aria-hidden="true" />}
+            {isReady ? "Chat" : repository.indexStatus === "INDEXING" ? "View progress" : "Index"}
           </Button>
           {repository.htmlUrl ? (
             <a

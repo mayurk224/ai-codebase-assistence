@@ -41,3 +41,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local design check reports and browser profiles
+/.taste-skill/
+
+# Chromium diagnostics from browser tests
+/debug.log

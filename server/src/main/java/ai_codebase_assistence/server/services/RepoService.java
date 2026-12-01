@@ -101,7 +101,8 @@ public class RepoService {
     public IndexStatusResponse status(UUID repoId, UUID userId) {
         Repository repo = requireOwned(repoId, userId);
         return new IndexStatusResponse(repo.getId(), repo.getIndexStatus(), repo.getFilesTotal(),
-                repo.getFilesProcessed(), repo.getChunkCount(), repo.getIndexedAt(), repo.getErrorMessage());
+                repo.getFilesProcessed(), repo.getChunkCount(), repo.getIndexedAt(), repo.getErrorMessage(),
+                repo.getCurrentFile(), repo.getIndexingStage());
     }
 
     public RepositoryResponse toResponse(Repository repo) {

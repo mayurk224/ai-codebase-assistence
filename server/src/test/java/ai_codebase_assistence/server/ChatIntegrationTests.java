@@ -95,6 +95,30 @@ class ChatIntegrationTests {
                 Map.of("filePath", "src/Example.java", "startLine", 1, "endLine", 3, "language", "java"))));
     }
 
+    @Test
+    void historyIncludesLatestPreviewsAndActivityTimesWithoutOtherUsersConversations() throws Exception {
+        UUID first = createSession();
+        UUID second = createSession();
+        messages.save(ChatMessage.builder().sessionId(first).role(MessageRole.USER).content("First question")
+                .createdAt(java.time.Instant.parse("2026-01-01T10:00:00Z")).build());
+        messages.save(ChatMessage.builder().sessionId(first).role(MessageRole.ASSISTANT).content("Latest\n  answer preview")
+                .createdAt(java.time.Instant.parse("2026-01-03T10:00:00Z")).build());
+        messages.save(ChatMessage.builder().sessionId(second).role(MessageRole.USER).content("Second question")
+                .createdAt(java.time.Instant.parse("2026-01-02T10:00:00Z")).build());
+        var privateSession = sessions.save(ai_codebase_assistence.server.entity.ChatSession.builder()
+                .repositoryId(repo.getId()).userId(UUID.randomUUID()).title("Private conversation").build());
+        messages.save(ChatMessage.builder().sessionId(privateSession.getId()).role(MessageRole.USER)
+                .content("Private message must not appear").build());
+
+        mvc.perform(get("/api/chat/sessions").session(login).param("repositoryId", repo.getId().toString()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").value(first.toString()))
+                .andExpect(jsonPath("$[0].lastMessagePreview").value("Latest answer preview"))
+                .andExpect(jsonPath("$[0].lastMessageAt").value("2026-01-03T10:00:00Z"))
+                .andExpect(jsonPath("$[1].lastMessagePreview").value("Second question"))
+                .andExpect(content().string(not(containsString("Private message"))));
+    }
+
     private UUID createSession() throws Exception {
         var result = mvc.perform(post("/api/chat/sessions").session(login).with(csrf())
                         .contentType("application/json").content("{\"repositoryId\":\"" + repo.getId() + "\"}"))

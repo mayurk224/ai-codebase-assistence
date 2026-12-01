@@ -134,6 +134,51 @@ class IndexingServiceTests {
         assertNull(repo.getIndexedAt());
     }
 
+    @Test
+    void reportsTheCurrentFileAndStagesUntilTheIndexIsSaved() {
+        singleFile();
+        List<String> stages = new ArrayList<>();
+        when(repos.save(any())).thenAnswer(call -> {
+            Repository saved = call.getArgument(0);
+            stages.add(saved.getIndexingStage());
+            return saved;
+        });
+        when(github.getFileContent(anyString(), anyString(), anyString(), anyString(), anyString()))
+                .thenAnswer(call -> {
+                    assertEquals("PROCESSING", repo.getIndexingStage());
+                    assertEquals(call.getArgument(3), repo.getCurrentFile());
+                    assertEquals(0, repo.getFilesProcessed());
+                    return "code";
+                });
+        when(chunker.chunkFile(anyString(), anyString(), anyString())).thenReturn(List.of(new Document("code")));
+        doAnswer(call -> {
+            assertEquals("FINALIZING", repo.getIndexingStage());
+            assertEquals(IndexStatus.INDEXING, repo.getIndexStatus());
+            assertEquals(1, repo.getFilesProcessed());
+            assertNull(repo.getCurrentFile());
+            return null;
+        }).when(vectors).add(anyList());
+
+        service.startIndexing(repoId, userId);
+        service.indexAsync(repoId, userId);
+
+        assertEquals(List.of("DISCOVERING", "PROCESSING", "PROCESSING", "PROCESSING", "FINALIZING", "COMPLETE"), stages);
+        assertEquals("COMPLETE", repo.getIndexingStage());
+        assertNull(repo.getCurrentFile());
+    }
+
+    @Test
+    void emptyRepositoryCompletesWithoutDividingByZeroOrWritingEmbeddings() {
+        when(github.getRepoTree(anyString(), anyString(), anyString(), anyString())).thenReturn(Map.of("tree", List.of()));
+        service.startIndexing(repoId, userId);
+        service.indexAsync(repoId, userId);
+        assertEquals(IndexStatus.READY, repo.getIndexStatus());
+        assertEquals("COMPLETE", repo.getIndexingStage());
+        assertEquals(0, repo.getFilesTotal());
+        assertEquals(0, repo.getFilesProcessed());
+        verify(vectors, never()).add(anyList());
+    }
+
     void singleFile() {
         when(github.getRepoTree(anyString(), anyString(), anyString(), anyString()))
                 .thenReturn(Map.of("tree", List.of(Map.of("type", "blob", "path", "src/app.ts", "size", 100))));
