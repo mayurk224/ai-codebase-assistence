@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
+// Rewrites are serialized at build time. Production ingress routes these paths
+// directly; this upstream also supports running the client image on its own.
+const apiBaseUrl = process.env.API_UPSTREAM_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+  poweredByHeader: false,
   async rewrites() {
     return [
       { source: "/api/:path*", destination: `${apiBaseUrl}/api/:path*` },

@@ -6,6 +6,8 @@ import lombok.*;
 
 import java.time.Instant;
 import java.util.UUID;
+import java.io.Serial;
+import java.io.Serializable;
 
 @Entity
 @Table(name="users")
@@ -14,7 +16,9 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class User {
+public class User implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;

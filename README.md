@@ -1,5 +1,10 @@
 # AI Codebase Assistance
 
+For the complete production container workflow, see
+[Docker deployment and operations](docs/DOCKER_DEPLOYMENT.md). The root
+`docker-compose.yml` runs the production stack; local database-only development
+uses `docker compose -f docker-compose.dev.yml up -d postgres`.
+
 An AI-powered assistant that indexes your GitHub repositories and lets you chat with
 their source code. Sign in with GitHub, pick a repository, and ask questions in
 natural language — answers are grounded in your actual code through retrieval-augmented
@@ -153,7 +158,8 @@ ai-codebase-assistence/
 │   └── pom.xml
 ├── docker/
 │   └── postgres/init-extensions.sql   # Enables vector / hstore / uuid-ossp
-├── docker-compose.yml            # Local PostgreSQL + pgvector
+├── docker-compose.yml            # Production client, API, database, TLS, monitoring
+├── docker-compose.dev.yml        # Local PostgreSQL + pgvector
 └── README.md
 ```
 
@@ -188,7 +194,7 @@ cd ai-codebase-assistence
 ### 2. Start PostgreSQL with pgvector
 
 ```bash
-docker compose up -d postgres
+docker compose -f docker-compose.dev.yml up -d postgres
 ```
 
 This starts `pgvector/pgvector:pg16` on host port **5433** (database `aca`, user/password
@@ -198,8 +204,8 @@ This starts `pgvector/pgvector:pg16` on host port **5433** (database `aca`, user
 To stop it later:
 
 ```bash
-docker compose down          # keep data
-docker compose down -v       # also delete the volume
+docker compose -f docker-compose.dev.yml down          # keep data
+docker compose -f docker-compose.dev.yml down -v       # also delete the volume
 ```
 
 ### 3. Create a GitHub OAuth App
@@ -282,7 +288,7 @@ and the session cookie works without CORS friction.
 ### Example: run both services locally
 
 ```bash
-docker compose up -d postgres           # 1. database
+docker compose -f docker-compose.dev.yml up -d postgres           # 1. database
 cd server && ./mvnw spring-boot:run      # 2. API on :8080
 cd client && npm run dev                 # 3. UI on :3000
 ```
@@ -334,6 +340,7 @@ which populate `server/src/main/resources/application.properties`.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080` | Backend origin used by the Next.js rewrites in `next.config.ts`. |
+| `API_UPSTREAM_URL` | *(uses legacy variable above)* | Server-only build-time rewrite upstream; Docker defaults to `http://server:8080`. |
 
 ### Indexing tunables
 
@@ -474,7 +481,7 @@ passwords. Report security issues privately rather than in a public issue.
 | --- | --- |
 | Backend fails to start with `OPENROUTER_API_KEY must be configured` | The key is blank. Set `OPENROUTER_API_KEY` in `server/.env` (or your environment). |
 | Embeddings fail but chat works | The default embedding model requires OpenRouter **credits**. Add credit or choose a cheaper embedding model. |
-| `docker compose up` fails or DB connection refused | Confirm the container is healthy on port **5433** (`docker compose ps`), and that `DB_URL` matches. |
+| Local database startup fails or connection refused | Confirm PostgreSQL is healthy on port **5433** (`docker compose -f docker-compose.dev.yml ps`), and that `DB_URL` matches. See the Docker deployment guide for the production stack. |
 | `relation "vector" does not exist` / pgvector errors | The extension was not created. Ensure `docker/postgres/init-extensions.sql` ran, or run `CREATE EXTENSION vector;` manually. |
 | GitHub login redirects to an error page | The callback URL in the GitHub OAuth App must exactly match `GITHUB_REDIRECT_URI` (`http://localhost:3000/login/oauth2/code/github`). |
 | Chat returns 401 even after signing in | The browser must share one origin. Access the app via `http://localhost:3000` (not the API port directly) so the `ACA_SESSION` cookie is sent. Check `NEXT_PUBLIC_API_BASE_URL` and `CORS_ALLOWED_ORIGINS`. |

@@ -1,0 +1,3021 @@
+{
+  "scope": "Pre-report workspace snapshot. Every regular file enumerated except .git internals (git fsck). Expanded records for project files, test evidence, assets and principal build outputs. Package installs, nested Next build/cache files and Maven intermediates counted by directory. No secret contents or secret-file hashes.",
+  "groups": {
+    ".deploy": {
+      "files": 27,
+      "bytes": 55579,
+      "empty": 1
+    },
+    "other workspace files": {
+      "files": 256,
+      "bytes": 1542764,
+      "empty": 1
+    },
+    "client/.next": {
+      "files": 1851,
+      "bytes": 743859153,
+      "empty": 10
+    },
+    "client/.taste-skill": {
+      "files": 5,
+      "bytes": 100364,
+      "empty": 0
+    },
+    "client/node_modules": {
+      "files": 47071,
+      "bytes": 555389571,
+      "empty": 103
+    },
+    "server/.idea": {
+      "files": 15,
+      "bytes": 451510,
+      "empty": 0
+    },
+    "server/target": {
+      "files": 110,
+      "bytes": 152382583,
+      "empty": 0
+    }
+  },
+  "tracked": 216,
+  "untracked": 35,
+  "missingTracked": [],
+  "symlinks": [],
+  "issues": [],
+  "zeroLengthExpanded": [
+    ".deploy/deploy.lock",
+    "client/.next/turbopack",
+    "client/components/icons/language-icon.tsx"
+  ],
+  "temporarySuffixExpanded": [],
+  "jsonParseExceptions": [],
+  "files": [
+    {
+      "path": ".deploy/control/maintenance.caddy",
+      "bytes": 19,
+      "mtimeUtc": "2026-12-01T04:34:54.577Z",
+      "git": "ignored",
+      "sha256": "aaaa9e3ee48810d1c3df4e4427ef7c82fff78b3bbee27c406c5bc754e4559a01"
+    },
+    {
+      "path": ".deploy/deploy.lock",
+      "bytes": 0,
+      "mtimeUtc": "2026-12-01T04:45:51.511Z",
+      "git": "ignored",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".deploy/images.env",
+      "bytes": 679,
+      "mtimeUtc": "2026-12-01T04:44:29.006Z",
+      "git": "ignored",
+      "sha256": "221fcd005ef4b298b1fe89fa80f3447d6574beb3f466704d322e146ef1f51569"
+    },
+    {
+      "path": ".deploy/integration/468890965d/control/maintenance.caddy",
+      "bytes": 60,
+      "mtimeUtc": "2026-12-01T04:48:11.234Z",
+      "git": "ignored",
+      "sha256": "4763bce2e98690564eac2c28f2514025f83b7464a628f5b7f399e1a465caa9ff"
+    },
+    {
+      "path": ".deploy/integration/468890965d/logs.txt",
+      "bytes": 23403,
+      "mtimeUtc": "2026-12-01T04:48:16.182Z",
+      "git": "ignored",
+      "sha256": "6b9bcd0728244214c20b0ae09190b831cbccb48ccb92e86d93f6dbe379002fbd"
+    },
+    {
+      "path": ".deploy/integration/468890965d/secrets/DB_ADMIN_PASSWORD",
+      "bytes": 64,
+      "mtimeUtc": "2026-12-01T04:45:50.598Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/468890965d/secrets/DB_MIGRATION_PASSWORD",
+      "bytes": 64,
+      "mtimeUtc": "2026-12-01T04:45:50.604Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/468890965d/secrets/DB_PASSWORD",
+      "bytes": 64,
+      "mtimeUtc": "2026-12-01T04:45:50.602Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/468890965d/secrets/GITHUB_CLIENT_SECRET",
+      "bytes": 31,
+      "mtimeUtc": "2026-12-01T04:45:50.611Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/468890965d/secrets/OPENROUTER_API_KEY",
+      "bytes": 31,
+      "mtimeUtc": "2026-12-01T04:45:50.613Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/468890965d/secrets/TOKEN_ENCRYPTOR_PASSWORD",
+      "bytes": 64,
+      "mtimeUtc": "2026-12-01T04:45:50.614Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/468890965d/secrets/TOKEN_ENCRYPTOR_SALT",
+      "bytes": 16,
+      "mtimeUtc": "2026-12-01T04:45:50.618Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/468890965d/test.env",
+      "bytes": 1559,
+      "mtimeUtc": "2026-12-01T04:45:50.754Z",
+      "git": "ignored",
+      "sha256": "a7ac43e7e5f838262981030d7146152195ae621f24e15fb1dcf61d4ec66460b8"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/control/maintenance.caddy",
+      "bytes": 19,
+      "mtimeUtc": "2026-12-01T04:51:48.988Z",
+      "git": "ignored",
+      "sha256": "aaaa9e3ee48810d1c3df4e4427ef7c82fff78b3bbee27c406c5bc754e4559a01"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/integration.dump",
+      "bytes": 20765,
+      "mtimeUtc": "2026-12-01T04:53:03.000Z",
+      "git": "ignored",
+      "sha256": "c28039696ce7887ae60210c14236cf50dd07a0cc364b466f11e4814ff2331067"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/integration.dump.sha256",
+      "bytes": 64,
+      "mtimeUtc": "2026-12-01T04:53:03.608Z",
+      "git": "ignored",
+      "sha256": "eca91d768b1865ebb3c4b28abde3dd0f51a4a50de931023c40bd24137c8348ef"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/results/load.json",
+      "bytes": 3695,
+      "mtimeUtc": "2026-12-01T04:55:09.321Z",
+      "git": "ignored",
+      "sha256": "5fda5f3fad39d58f52f5aac82475ae07da6dec546bc5765002845a2be9340d31"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/secrets/DB_ADMIN_PASSWORD",
+      "bytes": 64,
+      "mtimeUtc": "2026-12-01T04:50:08.021Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/secrets/DB_MIGRATION_PASSWORD",
+      "bytes": 64,
+      "mtimeUtc": "2026-12-01T04:50:08.026Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/secrets/DB_PASSWORD",
+      "bytes": 64,
+      "mtimeUtc": "2026-12-01T04:50:08.026Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/secrets/GITHUB_CLIENT_SECRET",
+      "bytes": 31,
+      "mtimeUtc": "2026-12-01T04:50:08.032Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/secrets/OPENROUTER_API_KEY",
+      "bytes": 31,
+      "mtimeUtc": "2026-12-01T04:50:08.034Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/secrets/TOKEN_ENCRYPTOR_PASSWORD",
+      "bytes": 64,
+      "mtimeUtc": "2026-12-01T04:50:08.036Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/secrets/TOKEN_ENCRYPTOR_SALT",
+      "bytes": 16,
+      "mtimeUtc": "2026-12-01T04:50:08.036Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": ".deploy/integration/832171da4f/test.env",
+      "bytes": 1559,
+      "mtimeUtc": "2026-12-01T04:50:08.162Z",
+      "git": "ignored",
+      "sha256": "48f782a9267df28a0917df56eb7a4b74bfa2d6387c1b8ab7592f8a650484f8bd"
+    },
+    {
+      "path": ".deploy/releases/docker-smoke-20261201.env",
+      "bytes": 2274,
+      "mtimeUtc": "2026-12-01T04:52:06.921Z",
+      "git": "ignored",
+      "sha256": "82b3bc4d24d5982ca5a18d6d9b3c1ab8a87558b3ac4a55fb8dc418a9d8b57f31"
+    },
+    {
+      "path": ".deploy/releases/docker-smoke-20261201.json",
+      "bytes": 815,
+      "mtimeUtc": "2026-12-01T04:52:07.031Z",
+      "git": "ignored",
+      "sha256": "ff0b07f9e62d6f2c6aecb4de600abf2d9e734faff79b180dbac737042c93e3e9"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 1081,
+      "mtimeUtc": "2026-12-01T04:29:11.063Z",
+      "git": "untracked",
+      "sha256": "982ffe2029dea5bd59473afb5fdab862ce5925b338699696f9fd67200e48a302"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 94,
+      "mtimeUtc": "2026-12-01T04:29:11.502Z",
+      "git": "untracked",
+      "sha256": "15a699e945dfa60de5fc5f71a31b25f0f1bb6f587fbadf69ce0fcf7f54c28744"
+    },
+    {
+      "path": ".github/workflows/docker.yml",
+      "bytes": 553,
+      "mtimeUtc": "2026-12-01T04:39:06.238Z",
+      "git": "untracked",
+      "sha256": "ef0a3f30bc0836038f1ac5f0016e06854c4a78c82c8dda2d09d8c1efe41550c5"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 165,
+      "mtimeUtc": "2026-12-01T04:23:51.908Z",
+      "git": "untracked",
+      "sha256": "57c68b90bda4a85bd50c188b40ce119a28cc31e8d9c4663c6957de80a9326d3a"
+    },
+    {
+      "path": "client/.dockerignore",
+      "bytes": 108,
+      "mtimeUtc": "2026-12-01T04:23:33.451Z",
+      "git": "untracked",
+      "sha256": "082ac44d3f844a560e71dfca5729898da51a4e51a4a7e48a96caad2be1ba172e"
+    },
+    {
+      "path": "client/.gitignore",
+      "bytes": 684,
+      "mtimeUtc": "2026-11-30T11:49:50.558Z",
+      "git": "tracked",
+      "sha256": "532337c8efd9c14ee41d7f06826131ad505623207c4839a4e66f349ecd9c5b94"
+    },
+    {
+      "path": "client/.next/app-path-routes-manifest.json",
+      "bytes": 453,
+      "mtimeUtc": "2026-12-01T03:14:59.071Z",
+      "git": "ignored",
+      "sha256": "dcae4b816202b59ef98d28f91c06fb881cc85fc1a2bf6d6d0c8e1320168dbafb"
+    },
+    {
+      "path": "client/.next/BUILD_ID",
+      "bytes": 21,
+      "mtimeUtc": "2026-12-01T03:15:01.025Z",
+      "git": "ignored",
+      "sha256": "ef04f3eedaaf25ccd7ebd7ee1dbd46021ed351c4fddc9b9c4dd2d461e96ff5a1"
+    },
+    {
+      "path": "client/.next/build-manifest.json",
+      "bytes": 645,
+      "mtimeUtc": "2026-12-01T03:14:38.032Z",
+      "git": "ignored",
+      "sha256": "e208700c7d9037120ceb9ad97a8b1e78ecfd7823a2d5ef26cba71538ade35633"
+    },
+    {
+      "path": "client/.next/dev/logs/next-development.log",
+      "bytes": 74,
+      "mtimeUtc": "2026-12-01T04:23:55.136Z",
+      "git": "ignored",
+      "sha256": "3f362470f30423759f3eb4a3a9fd9a606d956485a4b38c953fb6b4d7e380aa02"
+    },
+    {
+      "path": "client/.next/export-marker.json",
+      "bytes": 111,
+      "mtimeUtc": "2026-12-01T03:15:02.188Z",
+      "git": "ignored",
+      "sha256": "82356527db218adb95bd1eca0ede6f3391165b38b22d667d064e62e6b539d974"
+    },
+    {
+      "path": "client/.next/fallback-build-manifest.json",
+      "bytes": 366,
+      "mtimeUtc": "2026-12-01T03:14:38.036Z",
+      "git": "ignored",
+      "sha256": "343d0f5787e401920782494758bee244a522754ca3a8cd8efd49245d58fa27af"
+    },
+    {
+      "path": "client/.next/images-manifest.json",
+      "bytes": 1193,
+      "mtimeUtc": "2026-12-01T03:15:02.186Z",
+      "git": "ignored",
+      "sha256": "89153990319006e8e53593d4cee9a741db8a01b9dd8897513bd4e0a4685d2f42"
+    },
+    {
+      "path": "client/.next/next-minimal-server.js.nft.json",
+      "bytes": 9764,
+      "mtimeUtc": "2026-12-01T03:14:37.440Z",
+      "git": "ignored",
+      "sha256": "247cef6e5878dd07ebb5cfeb4df80a69e3fc89eb5c8a6e71cf36fc8ca89998d7"
+    },
+    {
+      "path": "client/.next/next-server.js.nft.json",
+      "bytes": 91940,
+      "mtimeUtc": "2026-12-01T03:14:37.043Z",
+      "git": "ignored",
+      "sha256": "62c189643ed30faf69f3426a29b4f85db6d9279ca2817e7950952fb9ecb4c619"
+    },
+    {
+      "path": "client/.next/package.json",
+      "bytes": 20,
+      "mtimeUtc": "2026-12-01T03:14:19.701Z",
+      "git": "ignored",
+      "sha256": "091a04fa67c7907b98e106fcff8b964e13129754fce72d24f3025b97c4887fa3"
+    },
+    {
+      "path": "client/.next/prerender-manifest.json",
+      "bytes": 7886,
+      "mtimeUtc": "2026-12-01T03:15:02.166Z",
+      "git": "ignored",
+      "sha256": "888d593ed8e85a100665b38bcabe5d5b8bf5319a54b20c135a3599ff9a2c106c"
+    },
+    {
+      "path": "client/.next/required-server-files.js",
+      "bytes": 10504,
+      "mtimeUtc": "2026-12-01T03:14:59.064Z",
+      "git": "ignored",
+      "sha256": "e7c744f35481c5a88f2378303e22eeab2555e16cff2a78aee80f73a7d0fd1bdd"
+    },
+    {
+      "path": "client/.next/required-server-files.json",
+      "bytes": 10475,
+      "mtimeUtc": "2026-12-01T03:14:59.062Z",
+      "git": "ignored",
+      "sha256": "b6541882b4b0eb5ef8ec0b8020f78e9e49f064cade0b6450775c713f5b155802"
+    },
+    {
+      "path": "client/.next/routes-manifest.json",
+      "bytes": 3444,
+      "mtimeUtc": "2026-12-01T03:15:02.156Z",
+      "git": "ignored",
+      "sha256": "6fcc720b7d9d268bc5215a68b382d974d83a8ff2edddb83c339ba80177d73b3e"
+    },
+    {
+      "path": "client/.next/trace",
+      "bytes": 8300,
+      "mtimeUtc": "2026-12-01T03:15:02.679Z",
+      "git": "ignored",
+      "sha256": "49fe7f1de4e876fe48ba6dd834beb038718b0523ec517e2854bb6c417cba4b57"
+    },
+    {
+      "path": "client/.next/trace-build",
+      "bytes": 1513,
+      "mtimeUtc": "2026-12-01T03:15:02.679Z",
+      "git": "ignored",
+      "sha256": "47dc88025b95208cfd154d94803831bd41353720fb4dba2351af38de6145bd53"
+    },
+    {
+      "path": "client/.next/turbopack",
+      "bytes": 0,
+      "mtimeUtc": "2026-12-01T03:14:19.696Z",
+      "git": "ignored",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "client/.taste-skill/build.json",
+      "bytes": 268,
+      "mtimeUtc": "2026-11-30T11:18:47.738Z",
+      "git": "ignored",
+      "sha256": "7fb1aa23955bd1b78b3a5fd2fd86241d6023376befc06888a4b0721addeb6bec"
+    },
+    {
+      "path": "client/.taste-skill/chat-ui-shots/desktop.png",
+      "bytes": 52075,
+      "mtimeUtc": "2026-12-01T02:46:10.282Z",
+      "git": "ignored",
+      "sha256": "3b77bea697a5d85bd550e17bf92141ca6e5355e1415861174938ee770288dd25"
+    },
+    {
+      "path": "client/.taste-skill/chat-ui-shots/mobile.png",
+      "bytes": 30644,
+      "mtimeUtc": "2026-12-01T02:45:53.070Z",
+      "git": "ignored",
+      "sha256": "e328f7c790829df99346373b80b7867ebb484465492126690f95f60d3588f6a6"
+    },
+    {
+      "path": "client/.taste-skill/gate/consistency/report.json",
+      "bytes": 14230,
+      "mtimeUtc": "2026-11-30T11:33:36.235Z",
+      "git": "ignored",
+      "sha256": "3d66f20018f1aeac05e9963d8df11e4b1cd998242d8c6188a2b46f1b8945d6c1"
+    },
+    {
+      "path": "client/.taste-skill/gate.json",
+      "bytes": 3147,
+      "mtimeUtc": "2026-11-30T11:33:36.939Z",
+      "git": "ignored",
+      "sha256": "13a3abd23bb99bae7416df7d04cc2af6e4d5559e9187e04802be2c22c2774557"
+    },
+    {
+      "path": "client/AGENTS.md",
+      "bytes": 687,
+      "mtimeUtc": "2026-10-07T03:02:49.924Z",
+      "git": "tracked",
+      "sha256": "ec1b6e023814ae1a510b02ea62229e5eb035d75e39e3335d5ea7f5ce5654d567"
+    },
+    {
+      "path": "client/app/auth/callback/page.tsx",
+      "bytes": 2552,
+      "mtimeUtc": "2026-11-26T16:30:32.267Z",
+      "git": "tracked",
+      "sha256": "c7a3c966f9bf1edade16d8628d3029cb5a156819254bc573e6d2d967081ab76a"
+    },
+    {
+      "path": "client/app/chat/[repoId]/page.tsx",
+      "bytes": 389,
+      "mtimeUtc": "2026-12-01T02:53:40.746Z",
+      "git": "tracked",
+      "sha256": "7b1e79969e2bac4250937192d9f928e9ddc40af278f58c2061068ac6aabf9f7c"
+    },
+    {
+      "path": "client/app/dashboard/layout.tsx",
+      "bytes": 498,
+      "mtimeUtc": "2026-12-01T03:08:58.255Z",
+      "git": "tracked",
+      "sha256": "c29686ba98e187c1edb0e8de8e6908f224fef52191ad5ac1985b1a5ee5356290"
+    },
+    {
+      "path": "client/app/dashboard/overview/page.tsx",
+      "bytes": 1755,
+      "mtimeUtc": "2026-12-01T03:13:58.919Z",
+      "git": "tracked",
+      "sha256": "8cf702839a600c47e864d82c1aaca756db68bc31ef93b5e68d8cce4561adc0fc"
+    },
+    {
+      "path": "client/app/dashboard/page.tsx",
+      "bytes": 6201,
+      "mtimeUtc": "2026-12-01T03:12:10.168Z",
+      "git": "tracked",
+      "sha256": "de75e6c0b5849e4fca3e5932824ed177e6ea66dc8165180db93bc383b7cee085"
+    },
+    {
+      "path": "client/app/dashboard/repositories/page.tsx",
+      "bytes": 34,
+      "mtimeUtc": "2026-12-01T03:09:37.236Z",
+      "git": "tracked",
+      "sha256": "e2bdea7e865d778ccfac7ebc7dffa89e4c28709061cb11581b1502c6d7eec2f2"
+    },
+    {
+      "path": "client/app/dashboard/settings/page.tsx",
+      "bytes": 1096,
+      "mtimeUtc": "2026-12-01T03:09:39.829Z",
+      "git": "tracked",
+      "sha256": "690b6f30b09c8c3c775defdff4adb8f0f0842662a492d84c3f6e80873ce1ed21"
+    },
+    {
+      "path": "client/app/favicon.ico",
+      "bytes": 25931,
+      "mtimeUtc": "2026-10-07T03:02:49.924Z",
+      "git": "tracked",
+      "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932"
+    },
+    {
+      "path": "client/app/globals.css",
+      "bytes": 6004,
+      "mtimeUtc": "2026-12-01T02:53:39.527Z",
+      "git": "tracked",
+      "sha256": "a0a9abed51797c6cb58cfc836ea1305122961f4a4b5889367a5464164405aefc"
+    },
+    {
+      "path": "client/app/healthz/route.ts",
+      "bytes": 121,
+      "mtimeUtc": "2026-12-01T04:23:32.404Z",
+      "git": "untracked",
+      "sha256": "5e87a96b6386fb507862850c81a2f9a06249bea0a7092a8a20b7d620aad38124"
+    },
+    {
+      "path": "client/app/layout.tsx",
+      "bytes": 1280,
+      "mtimeUtc": "2026-10-07T15:47:43.637Z",
+      "git": "tracked",
+      "sha256": "c072f52e0b83fb62a1b8afe6c42f11e06014cf7def8c3fbb5df9af43adb0074c"
+    },
+    {
+      "path": "client/app/login/page.tsx",
+      "bytes": 5280,
+      "mtimeUtc": "2026-11-26T16:36:26.458Z",
+      "git": "tracked",
+      "sha256": "0a1dd85a9953c2754ddcab3cae5e5d320cca78b1232caefab10ae3f09d708957"
+    },
+    {
+      "path": "client/app/page.tsx",
+      "bytes": 3279,
+      "mtimeUtc": "2026-10-07T15:47:43.637Z",
+      "git": "tracked",
+      "sha256": "ab3f7b1b1d50c4b1dc88b3d1d892082b5fa0c9f2c6d4af270eb3e43025620577"
+    },
+    {
+      "path": "client/CLAUDE.md",
+      "bytes": 12,
+      "mtimeUtc": "2026-10-07T03:02:49.924Z",
+      "git": "tracked",
+      "sha256": "d631d88045f74623d568adfb4783b72e3d1b732330d749bc6c72e6648d4581d3"
+    },
+    {
+      "path": "client/components/app-sidebar.tsx",
+      "bytes": 1466,
+      "mtimeUtc": "2026-12-01T03:12:10.172Z",
+      "git": "tracked",
+      "sha256": "81888b7f7bf934b24060dd5c324f256fc21861ac8043ed9f0cb7d9f7f833562f"
+    },
+    {
+      "path": "client/components/chat/chat-chips.tsx",
+      "bytes": 536,
+      "mtimeUtc": "2026-12-01T02:53:36.898Z",
+      "git": "tracked",
+      "sha256": "6ef14c031ab3d8593d6d4d613dae04703d527da100a19ab56bcaefe5a64f50e9"
+    },
+    {
+      "path": "client/components/chat/chat-composer.tsx",
+      "bytes": 6403,
+      "mtimeUtc": "2026-12-01T02:53:35.502Z",
+      "git": "tracked",
+      "sha256": "8d678cc171d05418491d50e6bb34cad84b83048454c17935a1ac875e62ecd3c5"
+    },
+    {
+      "path": "client/components/chat/chat-conversation.tsx",
+      "bytes": 3959,
+      "mtimeUtc": "2026-11-30T12:23:38.064Z",
+      "git": "tracked",
+      "sha256": "bf5bcc47080004a9bc152c28f1c61355e73054a4ed8bc2b901d279e8155e74bc"
+    },
+    {
+      "path": "client/components/chat/chat-markdown.tsx",
+      "bytes": 816,
+      "mtimeUtc": "2026-12-01T02:53:38.233Z",
+      "git": "tracked",
+      "sha256": "6581799e728fa30d2f99a77ee5e67577d4055f6e8f3785701da49634a6b1e701"
+    },
+    {
+      "path": "client/components/chat/chat-messages.tsx",
+      "bytes": 4114,
+      "mtimeUtc": "2026-12-01T02:53:41.998Z",
+      "git": "tracked",
+      "sha256": "cf5750713cea0fbd7874d98c349ba81620425d6404b159b872174845e21e1a42"
+    },
+    {
+      "path": "client/components/chat/chat-sidebar.tsx",
+      "bytes": 7000,
+      "mtimeUtc": "2026-12-01T02:53:33.861Z",
+      "git": "tracked",
+      "sha256": "e8b5f6280dfba68af6b38063add780bdf7a05c5b1a18a250dce0602030273000"
+    },
+    {
+      "path": "client/components/chat/chat-view.tsx",
+      "bytes": 3324,
+      "mtimeUtc": "2026-12-01T02:53:32.314Z",
+      "git": "tracked",
+      "sha256": "932f811582ab4cb8e11b2c5a97dce18c480ec294f5aa7e33e1c803c8111053b0"
+    },
+    {
+      "path": "client/components/chat/citation-chips.tsx",
+      "bytes": 1269,
+      "mtimeUtc": "2026-12-01T02:53:30.277Z",
+      "git": "tracked",
+      "sha256": "c9697c472126d21909507793468ce642b746576b85adea4c28d120841f7f5b95"
+    },
+    {
+      "path": "client/components/chat/indexing-state.tsx",
+      "bytes": 5049,
+      "mtimeUtc": "2026-12-01T02:53:21.739Z",
+      "git": "tracked",
+      "sha256": "f632c53d02ee68a5a962ccd8f3c49c9c6acf4922261656546b2150b551401412"
+    },
+    {
+      "path": "client/components/dashboard-page-header.tsx",
+      "bytes": 350,
+      "mtimeUtc": "2026-12-01T03:09:35.753Z",
+      "git": "tracked",
+      "sha256": "146276968f4123c4768760052b49cab2333b6ac8f4620d2c97793b7a9f3775b0"
+    },
+    {
+      "path": "client/components/icons/language-icon.tsx",
+      "bytes": 0,
+      "mtimeUtc": "2026-10-17T15:15:59.448Z",
+      "git": "tracked",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "client/components/nav-main.tsx",
+      "bytes": 1443,
+      "mtimeUtc": "2026-12-01T03:09:35.139Z",
+      "git": "tracked",
+      "sha256": "a84712d86a36aca188d387a07ed991955220b7c4089979793b78f3654cd7af73"
+    },
+    {
+      "path": "client/components/nav-projects.tsx",
+      "bytes": 2568,
+      "mtimeUtc": "2026-11-27T10:13:46.432Z",
+      "git": "tracked",
+      "sha256": "51543913ae8869ac0f051722d63031ec12c6ed22332eba7cc2ec495a414aa0c2"
+    },
+    {
+      "path": "client/components/nav-user.tsx",
+      "bytes": 3534,
+      "mtimeUtc": "2026-11-27T10:38:40.617Z",
+      "git": "tracked",
+      "sha256": "517d7036401ea4eaffb8d44946944816aa1e6b70490e92fe66a5262e87181ef1"
+    },
+    {
+      "path": "client/components/providers/query-provider.tsx",
+      "bytes": 439,
+      "mtimeUtc": "2026-10-07T15:47:43.638Z",
+      "git": "tracked",
+      "sha256": "d41b4e8b3e354ac43ef91a640e7bfd93f3eb606098044d1355fe62293e8b19a8"
+    },
+    {
+      "path": "client/components/providers/require-auth.tsx",
+      "bytes": 1301,
+      "mtimeUtc": "2026-11-26T16:30:29.028Z",
+      "git": "tracked",
+      "sha256": "96fa1523a7b47971c27432f1521a7605c9ee42a24d410f75ad2e9a3d4f439c0e"
+    },
+    {
+      "path": "client/components/providers/theme-provider.tsx",
+      "bytes": 304,
+      "mtimeUtc": "2026-10-07T15:47:43.639Z",
+      "git": "tracked",
+      "sha256": "0171a439ac81baeefc65f4f87ced854c91e275ef2d114b70ae91b6083c1a5492"
+    },
+    {
+      "path": "client/components/repositories/filter-toggle-group.tsx",
+      "bytes": 1507,
+      "mtimeUtc": "2026-11-28T06:55:25.770Z",
+      "git": "tracked",
+      "sha256": "03d3091d8573c5b9193f1d2ff3ff80bb701d913b32cb9b295779304add0c2ad2"
+    },
+    {
+      "path": "client/components/repositories/language-distribution.tsx",
+      "bytes": 2862,
+      "mtimeUtc": "2026-11-28T07:31:17.709Z",
+      "git": "tracked",
+      "sha256": "76ef7ac8b007f76c86b4814d7094d506b28f481ff7f4af739a919b90dddbc718"
+    },
+    {
+      "path": "client/components/repositories/language-icon.tsx",
+      "bytes": 2744,
+      "mtimeUtc": "2026-11-28T07:33:03.468Z",
+      "git": "tracked",
+      "sha256": "f09235277584be268aa4c4c0ecced73c2276edc0e8450e0fef21b8722d9aae8f"
+    },
+    {
+      "path": "client/components/repositories/language-meta.ts",
+      "bytes": 4895,
+      "mtimeUtc": "2026-11-28T07:31:06.467Z",
+      "git": "tracked",
+      "sha256": "f3e145a3ae23d39a31fb9d22076287209fb4214efdbd8ee132fe5a33ba77924f"
+    },
+    {
+      "path": "client/components/repositories/repositories-filters.tsx",
+      "bytes": 947,
+      "mtimeUtc": "2026-11-28T06:55:49.488Z",
+      "git": "tracked",
+      "sha256": "5404eeca2db8cf3dbc40108839f3ddb8b87899e56156a4123fa1b0070516302e"
+    },
+    {
+      "path": "client/components/repositories/repositories-header.tsx",
+      "bytes": 1433,
+      "mtimeUtc": "2026-11-29T15:29:18.654Z",
+      "git": "tracked",
+      "sha256": "4d921f2049c0a5483058b9283258d088123dc5bd515cbf0647855817a8c4af59"
+    },
+    {
+      "path": "client/components/repositories/repositories-title.tsx",
+      "bytes": 812,
+      "mtimeUtc": "2026-11-28T06:55:33.240Z",
+      "git": "tracked",
+      "sha256": "d653d2fb2b6496601b206a9b092adc2531f7ac52fa092ca8e8dd5c3001d2a89c"
+    },
+    {
+      "path": "client/components/repositories/repository-card-skeleton.tsx",
+      "bytes": 1052,
+      "mtimeUtc": "2026-11-28T07:31:36.292Z",
+      "git": "tracked",
+      "sha256": "4c2f42c447ebc5756ff1996255657abb8fa63ceb75256b3ff34e8907bac19cb5"
+    },
+    {
+      "path": "client/components/repositories/repository-card.tsx",
+      "bytes": 5828,
+      "mtimeUtc": "2026-11-30T11:49:50.553Z",
+      "git": "tracked",
+      "sha256": "4b73a01a8d4ed64b03ba416e226db5f50d417225f577c6edc973afbd6ab53833"
+    },
+    {
+      "path": "client/components/repositories/repository-search.tsx",
+      "bytes": 1403,
+      "mtimeUtc": "2026-11-28T06:57:29.425Z",
+      "git": "tracked",
+      "sha256": "903ccebce9933be855718e40b45327756a2c02cad2ec7949c57217156da26637"
+    },
+    {
+      "path": "client/components/repositories/status-badge.tsx",
+      "bytes": 2305,
+      "mtimeUtc": "2026-11-28T07:31:22.580Z",
+      "git": "tracked",
+      "sha256": "3807fceb5942516cfa071d3002faa59bf51af31c8e5aa782d27fdedad4b9a1a4"
+    },
+    {
+      "path": "client/components/repositories/status-filter.tsx",
+      "bytes": 1002,
+      "mtimeUtc": "2026-11-28T06:55:28.159Z",
+      "git": "tracked",
+      "sha256": "8a19d75e7414556e0e3435eae460c550a21fa0c076ebd59b1755f820e7914fd0"
+    },
+    {
+      "path": "client/components/repositories/sync-button.tsx",
+      "bytes": 792,
+      "mtimeUtc": "2026-11-28T06:55:36.776Z",
+      "git": "tracked",
+      "sha256": "c06e0646f66316ddabf7cbcf7d926406e5511a7cf1de65a17e437d63d5b9e734"
+    },
+    {
+      "path": "client/components/repositories/visibility-filter.tsx",
+      "bytes": 920,
+      "mtimeUtc": "2026-11-28T06:55:26.818Z",
+      "git": "tracked",
+      "sha256": "79aaed8c9c13101598f046fcdd2db41ec0ea646a8ce1da5d5aad774494089e96"
+    },
+    {
+      "path": "client/components/team-switcher.tsx",
+      "bytes": 3070,
+      "mtimeUtc": "2026-11-27T10:13:46.466Z",
+      "git": "tracked",
+      "sha256": "3ffd99bed60b8f5f47bbcd580f6045a0a4e98b254c0015bd3602c63e6504d317"
+    },
+    {
+      "path": "client/components/ui/accordion.tsx",
+      "bytes": 2647,
+      "mtimeUtc": "2026-10-07T15:47:43.639Z",
+      "git": "tracked",
+      "sha256": "9350e383514a043f0532f61ebea6736fc755cba4f269828e78c6406768e64752"
+    },
+    {
+      "path": "client/components/ui/alert-dialog.tsx",
+      "bytes": 5403,
+      "mtimeUtc": "2026-10-07T15:47:43.640Z",
+      "git": "tracked",
+      "sha256": "e37f3154ce8b80c103afdccafb403b690b0b9a4d564dd83d83dd45dcb6c61ab6"
+    },
+    {
+      "path": "client/components/ui/alert.tsx",
+      "bytes": 2135,
+      "mtimeUtc": "2026-10-07T15:47:43.640Z",
+      "git": "tracked",
+      "sha256": "5f7f6d2a88ee3554cc1f2f86c7e1a03ad2445d0a96f380f27e9c7aa0ec737cca"
+    },
+    {
+      "path": "client/components/ui/aspect-ratio.tsx",
+      "bytes": 416,
+      "mtimeUtc": "2026-10-07T15:47:43.640Z",
+      "git": "tracked",
+      "sha256": "d2dd6d29b53deff2bbeb64cd0f6401b7499ba8dda2a2f09732cd07d8482faefa"
+    },
+    {
+      "path": "client/components/ui/attachment.tsx",
+      "bytes": 6303,
+      "mtimeUtc": "2026-10-07T15:47:43.641Z",
+      "git": "tracked",
+      "sha256": "6c10cd03e30d7d1fa60776d6beaa793c142bca8083cfb61fc5d948dfd56f3a15"
+    },
+    {
+      "path": "client/components/ui/avatar.tsx",
+      "bytes": 3144,
+      "mtimeUtc": "2026-10-07T15:47:43.641Z",
+      "git": "tracked",
+      "sha256": "d6dddaf6f0a24cbb98b0e8a5c5de4e798384ccfd7ff3f1222f75652f10e7f5fa"
+    },
+    {
+      "path": "client/components/ui/badge.tsx",
+      "bytes": 2006,
+      "mtimeUtc": "2026-10-07T15:47:43.641Z",
+      "git": "tracked",
+      "sha256": "aeadb91f13cdb54e42b6b196d3bc3ede251ea75d9ba49a1226472823e0424abf"
+    },
+    {
+      "path": "client/components/ui/breadcrumb.tsx",
+      "bytes": 2710,
+      "mtimeUtc": "2026-10-07T15:47:43.642Z",
+      "git": "tracked",
+      "sha256": "96f805ea436b4a2c45db953463f31f90e9010a502ac8b38e35d0baca71ae597a"
+    },
+    {
+      "path": "client/components/ui/bubble.tsx",
+      "bytes": 4922,
+      "mtimeUtc": "2026-10-07T15:47:43.642Z",
+      "git": "tracked",
+      "sha256": "0fb45951965defe3750e965918ec6b5f075d65dd604a4fc212b2a1739c31ff23"
+    },
+    {
+      "path": "client/components/ui/button-group.tsx",
+      "bytes": 2566,
+      "mtimeUtc": "2026-10-07T15:47:43.642Z",
+      "git": "tracked",
+      "sha256": "ecbc88906d6d4edd5b1ee5cccba9627cc9dec28f3d0f1ed26195f1fe21c7934c"
+    },
+    {
+      "path": "client/components/ui/button.tsx",
+      "bytes": 3168,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "37776777c4f2298a22b90be7a4cf3bee20f2dfb08be25b7cd95a87ca51dc7fe0"
+    },
+    {
+      "path": "client/components/ui/calendar.tsx",
+      "bytes": 8480,
+      "mtimeUtc": "2026-10-07T15:47:43.643Z",
+      "git": "tracked",
+      "sha256": "2b0fc2f863d02b5c4c09a252ce86cc56b204f743b3379a157d8f14d3839fff0d"
+    },
+    {
+      "path": "client/components/ui/card.tsx",
+      "bytes": 2593,
+      "mtimeUtc": "2026-10-07T15:47:43.643Z",
+      "git": "tracked",
+      "sha256": "a7b094605d6cad9ffe666624cc83300d18397a80b8035599d9fb36d40a4c048b"
+    },
+    {
+      "path": "client/components/ui/carousel.tsx",
+      "bytes": 5844,
+      "mtimeUtc": "2026-10-07T15:47:43.643Z",
+      "git": "tracked",
+      "sha256": "2a4d40d57dc7e2da6d7da768e7d7c9b9cb3ce22384cd87f6a5ccd5a008100aaa"
+    },
+    {
+      "path": "client/components/ui/chart.tsx",
+      "bytes": 10871,
+      "mtimeUtc": "2026-10-07T15:47:43.644Z",
+      "git": "tracked",
+      "sha256": "346992b2f5b58ff3a1634e2de114a6dc8b0e71b2e8f0b87322b542d53949c0f3"
+    },
+    {
+      "path": "client/components/ui/checkbox.tsx",
+      "bytes": 1557,
+      "mtimeUtc": "2026-10-07T15:47:43.644Z",
+      "git": "tracked",
+      "sha256": "79d9530541dabae48ab8cd3a5a9b0729277b6c2ee33c9297d806e21367c5f9fc"
+    },
+    {
+      "path": "client/components/ui/collapsible.tsx",
+      "bytes": 679,
+      "mtimeUtc": "2026-10-07T15:47:43.644Z",
+      "git": "tracked",
+      "sha256": "457c783423ecbe4dd9f43ab32836d1e9d41bba4e66d7f7f71b6b1c3a2cd94178"
+    },
+    {
+      "path": "client/components/ui/combobox.tsx",
+      "bytes": 9403,
+      "mtimeUtc": "2026-10-07T15:47:43.645Z",
+      "git": "tracked",
+      "sha256": "f5f4acf8fc01080824632a69413d5bd24f573383ff84fb15334d7093cd87127a"
+    },
+    {
+      "path": "client/components/ui/command.tsx",
+      "bytes": 5184,
+      "mtimeUtc": "2026-10-07T15:47:43.645Z",
+      "git": "tracked",
+      "sha256": "a7296b716f7f762c618edeb89d8d9cc21143e9aa9599849f06250a27446b992f"
+    },
+    {
+      "path": "client/components/ui/context-menu.tsx",
+      "bytes": 8559,
+      "mtimeUtc": "2026-10-07T15:47:43.646Z",
+      "git": "tracked",
+      "sha256": "c1683cf13cf4184f0f1b9376a56342575662551de6c4f68628517350207047ac"
+    },
+    {
+      "path": "client/components/ui/dialog.tsx",
+      "bytes": 4150,
+      "mtimeUtc": "2026-10-07T15:47:43.646Z",
+      "git": "tracked",
+      "sha256": "7fa079704027d86175acaee1fdbaf4a456b5aa84e3886151fa6dac1cd4f5c0e9"
+    },
+    {
+      "path": "client/components/ui/direction.tsx",
+      "bytes": 109,
+      "mtimeUtc": "2026-10-07T15:47:43.646Z",
+      "git": "tracked",
+      "sha256": "0fd9e12ece15ec2ac5b32018664deb9e1df0977d1f0a4d3ee65e070b3e7df04b"
+    },
+    {
+      "path": "client/components/ui/drawer.tsx",
+      "bytes": 11413,
+      "mtimeUtc": "2026-10-07T15:47:43.647Z",
+      "git": "tracked",
+      "sha256": "c15654b7dbdc963f91cdae7113fb477a1adc8a39c51826b3f45e75f025aec005"
+    },
+    {
+      "path": "client/components/ui/dropdown-menu.tsx",
+      "bytes": 9034,
+      "mtimeUtc": "2026-10-07T15:47:43.647Z",
+      "git": "tracked",
+      "sha256": "bc81cfffd7338fcb1faaa8bf28414a87067611fdd279975d2500113bff337cec"
+    },
+    {
+      "path": "client/components/ui/empty.tsx",
+      "bytes": 2496,
+      "mtimeUtc": "2026-10-07T15:47:43.648Z",
+      "git": "tracked",
+      "sha256": "7ea31f3f663e2ed19dca5c0ce51e4c9af3d1d033eb470d818a7a5bc6d20dc0b7"
+    },
+    {
+      "path": "client/components/ui/field.tsx",
+      "bytes": 6454,
+      "mtimeUtc": "2026-10-07T15:47:43.649Z",
+      "git": "tracked",
+      "sha256": "16d482e71e7404349ad27341a8e391d672a280b661889306a8aa3d9e88fbf442"
+    },
+    {
+      "path": "client/components/ui/hover-card.tsx",
+      "bytes": 1903,
+      "mtimeUtc": "2026-10-07T15:47:43.650Z",
+      "git": "tracked",
+      "sha256": "bf6040ccc66dee8ef7bac996dd7695e44d31c27cad39eb257bddd1b695ad82eb"
+    },
+    {
+      "path": "client/components/ui/input-group.tsx",
+      "bytes": 5545,
+      "mtimeUtc": "2026-11-30T12:31:42.465Z",
+      "git": "tracked",
+      "sha256": "99c219ce26d87f08e4367adc7ffed761b90219513518058a070a90856dbf590f"
+    },
+    {
+      "path": "client/components/ui/input-otp.tsx",
+      "bytes": 2643,
+      "mtimeUtc": "2026-10-07T15:47:43.651Z",
+      "git": "tracked",
+      "sha256": "a5fb2c5dba2f818706b28ddf68a0a3cf372dffd40e42bbe11ae58cf210ee9a06"
+    },
+    {
+      "path": "client/components/ui/input.tsx",
+      "bytes": 1013,
+      "mtimeUtc": "2026-10-07T15:47:43.651Z",
+      "git": "tracked",
+      "sha256": "e1216669dc28a34d413194933ddc0a6384028bb1699bd3e21737c8b30f6239d8"
+    },
+    {
+      "path": "client/components/ui/item.tsx",
+      "bytes": 5030,
+      "mtimeUtc": "2026-10-07T15:47:43.651Z",
+      "git": "tracked",
+      "sha256": "43675f397b8304344c321e0cc6035b399a522e629145995253b5ea9f96a113b8"
+    },
+    {
+      "path": "client/components/ui/kbd.tsx",
+      "bytes": 862,
+      "mtimeUtc": "2026-10-07T15:47:43.652Z",
+      "git": "tracked",
+      "sha256": "44ea7437d361ad284b9eb2d89b3936fe2559e13564b06e07d545d55982407186"
+    },
+    {
+      "path": "client/components/ui/label.tsx",
+      "bytes": 535,
+      "mtimeUtc": "2026-10-07T15:47:43.652Z",
+      "git": "tracked",
+      "sha256": "482e9fd33a5ba0994b96b543229bcc873e2d9b66afbfd2275e95c9466c8826f5"
+    },
+    {
+      "path": "client/components/ui/marker.tsx",
+      "bytes": 2022,
+      "mtimeUtc": "2026-10-07T15:47:43.653Z",
+      "git": "tracked",
+      "sha256": "698a8e9ca067a39c6f1e3e2741db988e429147473cc60da1a7e40f597cdda8ae"
+    },
+    {
+      "path": "client/components/ui/menubar.tsx",
+      "bytes": 8591,
+      "mtimeUtc": "2026-10-07T15:47:43.654Z",
+      "git": "tracked",
+      "sha256": "03a4adc7914fd925c0d7556b871cfc493aac8791e44b1a024593ed1f4fa6286a"
+    },
+    {
+      "path": "client/components/ui/message-scroller.tsx",
+      "bytes": 4214,
+      "mtimeUtc": "2026-10-07T15:47:43.654Z",
+      "git": "tracked",
+      "sha256": "3371f2cc051eb2ac8e9ed715506ea4688575786d8153d53c1342fac469812371"
+    },
+    {
+      "path": "client/components/ui/message.tsx",
+      "bytes": 2343,
+      "mtimeUtc": "2026-10-07T15:47:43.655Z",
+      "git": "tracked",
+      "sha256": "61f3deeaf07760ef82568d6418bda8eb5b5ee4e875b3a98de7fcb4f434b28a05"
+    },
+    {
+      "path": "client/components/ui/ModeToggle.tsx",
+      "bytes": 1727,
+      "mtimeUtc": "2026-11-28T06:56:09.568Z",
+      "git": "tracked",
+      "sha256": "4d4c022ccc10ab8bc93f0cf1346f366323d0a0bdfd5a4f3ea303b4d11449f20f"
+    },
+    {
+      "path": "client/components/ui/native-select.tsx",
+      "bytes": 2221,
+      "mtimeUtc": "2026-10-07T15:47:43.655Z",
+      "git": "tracked",
+      "sha256": "ced9c4ae8fd33879808690cdb0d6b77c38b95885f55f3641c40c72b62913e151"
+    },
+    {
+      "path": "client/components/ui/navigation-menu.tsx",
+      "bytes": 7594,
+      "mtimeUtc": "2026-10-07T15:47:43.656Z",
+      "git": "tracked",
+      "sha256": "a5ad8e11fe9203a61d4461be4ef30015f3fcd99b1a972c680dd44c1c37a64bcc"
+    },
+    {
+      "path": "client/components/ui/pagination.tsx",
+      "bytes": 2983,
+      "mtimeUtc": "2026-10-07T15:47:43.656Z",
+      "git": "tracked",
+      "sha256": "5fef764628a0709976d7f122c3e267c0a646b02f87db5a50c985e286fbccc2a2"
+    },
+    {
+      "path": "client/components/ui/popover.tsx",
+      "bytes": 2657,
+      "mtimeUtc": "2026-10-07T15:47:43.657Z",
+      "git": "tracked",
+      "sha256": "0fc9ca8a1c124825f27bb178f300e32a8ca00e9cab0048ad39ff03ba6deb0ab7"
+    },
+    {
+      "path": "client/components/ui/progress.tsx",
+      "bytes": 1826,
+      "mtimeUtc": "2026-10-07T15:47:43.657Z",
+      "git": "tracked",
+      "sha256": "9c2a27f7c2fd22eccb8da726818fbad45829d0295dd0c62377460ec27ce28ba3"
+    },
+    {
+      "path": "client/components/ui/questionnaire.tsx",
+      "bytes": 10478,
+      "mtimeUtc": "2026-10-07T15:47:43.658Z",
+      "git": "tracked",
+      "sha256": "a3ba17efe731ccaba0ee7044fa4ea53bef01131f4fa6e605efd2d17231de43c8"
+    },
+    {
+      "path": "client/components/ui/radio-group.tsx",
+      "bytes": 1862,
+      "mtimeUtc": "2026-10-07T15:47:43.658Z",
+      "git": "tracked",
+      "sha256": "1752e09a9e96860bf2ec1763d07d0ea82a3425d31cdbae69b5ffa9d155248c17"
+    },
+    {
+      "path": "client/components/ui/resizable.tsx",
+      "bytes": 1710,
+      "mtimeUtc": "2026-10-07T15:47:43.659Z",
+      "git": "tracked",
+      "sha256": "cbab68f632427fc55a902503442b1d525b23b838062b66a85d299ae82ec84468"
+    },
+    {
+      "path": "client/components/ui/scroll-area.tsx",
+      "bytes": 1668,
+      "mtimeUtc": "2026-10-07T15:47:43.660Z",
+      "git": "tracked",
+      "sha256": "780c569d71f5f1c88067aa84b6fd0d0071ed166ae0fd5226adf58c48b581c0ab"
+    },
+    {
+      "path": "client/components/ui/select.tsx",
+      "bytes": 6821,
+      "mtimeUtc": "2026-10-07T15:47:43.660Z",
+      "git": "tracked",
+      "sha256": "c4b821bb7ea2d49090b7be2f18d20994b3f7d33bf0deda2935392084e46496c6"
+    },
+    {
+      "path": "client/components/ui/separator.tsx",
+      "bytes": 559,
+      "mtimeUtc": "2026-10-07T15:47:43.661Z",
+      "git": "tracked",
+      "sha256": "92d683e217d87ddceccb38e6d8f0f514420cc128eb85d9d2d1706d0e7ffbe868"
+    },
+    {
+      "path": "client/components/ui/sheet.tsx",
+      "bytes": 4570,
+      "mtimeUtc": "2026-10-07T15:47:43.661Z",
+      "git": "tracked",
+      "sha256": "fb7a4c405ffc84575c3b00d1923f99ad0c9c4921c3fdf1a2b881eff79dffc7fe"
+    },
+    {
+      "path": "client/components/ui/sidebar.tsx",
+      "bytes": 22490,
+      "mtimeUtc": "2026-10-07T15:47:43.662Z",
+      "git": "tracked",
+      "sha256": "0151a76364b6699aecf64ce5bd06e8f08509a714a3ff3e5de32a8fbb023627c4"
+    },
+    {
+      "path": "client/components/ui/skeleton.tsx",
+      "bytes": 279,
+      "mtimeUtc": "2026-10-07T15:47:43.662Z",
+      "git": "tracked",
+      "sha256": "6d608c7e655f2ac84c78d44195f512f71a6eb7469302d12307245b2090137f3a"
+    },
+    {
+      "path": "client/components/ui/slider.tsx",
+      "bytes": 1911,
+      "mtimeUtc": "2026-10-07T15:47:43.663Z",
+      "git": "tracked",
+      "sha256": "44eecbb8ab2493edfbbd3066654c41080fdcf8d8f30b03d8c87f83d57a55668e"
+    },
+    {
+      "path": "client/components/ui/spinner.tsx",
+      "bytes": 323,
+      "mtimeUtc": "2026-10-07T15:47:43.663Z",
+      "git": "tracked",
+      "sha256": "5359a15df8a4a40be57915e9740c6d705479530fa3201bf06b312979d08ccf04"
+    },
+    {
+      "path": "client/components/ui/switch.tsx",
+      "bytes": 1834,
+      "mtimeUtc": "2026-10-07T15:47:43.664Z",
+      "git": "tracked",
+      "sha256": "a4b8d3efb44b049fd0555223a335507b0cb092331aece424303f9f79ab084a20"
+    },
+    {
+      "path": "client/components/ui/table.tsx",
+      "bytes": 2507,
+      "mtimeUtc": "2026-10-07T15:47:43.664Z",
+      "git": "tracked",
+      "sha256": "3bb9039bcc8a0054cd95589ae23007785f6dba1fdd811b23980889f46cebc4dd"
+    },
+    {
+      "path": "client/components/ui/tabs.tsx",
+      "bytes": 3509,
+      "mtimeUtc": "2026-10-07T15:47:43.665Z",
+      "git": "tracked",
+      "sha256": "d2377e435885d980ae537213630bbb9fad06c637686952ea7f9fec0f8fb76165"
+    },
+    {
+      "path": "client/components/ui/textarea.tsx",
+      "bytes": 815,
+      "mtimeUtc": "2026-10-07T15:47:43.665Z",
+      "git": "tracked",
+      "sha256": "eeb4f26cac8e3b00b2e10538bd32de2458979963761afb84c159ddc00e16f461"
+    },
+    {
+      "path": "client/components/ui/toast.tsx",
+      "bytes": 7618,
+      "mtimeUtc": "2026-10-07T15:47:43.666Z",
+      "git": "tracked",
+      "sha256": "983c14004999ab31c69418df4140d9720c1c7edc17debde56ff202b0d88740bb"
+    },
+    {
+      "path": "client/components/ui/toggle-group.tsx",
+      "bytes": 3262,
+      "mtimeUtc": "2026-10-07T15:47:43.666Z",
+      "git": "tracked",
+      "sha256": "a278471ea10b629b4bcf82989a56b26e315808fba882d2979e4ced7198ae8fb5"
+    },
+    {
+      "path": "client/components/ui/toggle.tsx",
+      "bytes": 1795,
+      "mtimeUtc": "2026-10-07T15:47:43.666Z",
+      "git": "tracked",
+      "sha256": "c265ed1fc5d34be59afde1d7df221b0c355639f3713f38b6de2f9973e95fa732"
+    },
+    {
+      "path": "client/components/ui/tooltip.tsx",
+      "bytes": 2901,
+      "mtimeUtc": "2026-10-07T15:47:43.667Z",
+      "git": "tracked",
+      "sha256": "c9080b41b94390acf945ffc9e03fdf5ceef878bdbd6823220039615c1d80bc85"
+    },
+    {
+      "path": "client/components.json",
+      "bytes": 538,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "dfe093214d3efcc6923bb9323d58e4ba2215efa4fca10cac524b7ab47fc2e365"
+    },
+    {
+      "path": "client/debug.log",
+      "bytes": 2790,
+      "mtimeUtc": "2026-11-30T11:47:01.763Z",
+      "git": "ignored",
+      "sha256": "6d11d49ff8b7fd0e9145916f3c4eb2a549dd5209ad16501b4f048fe5a63d09ad"
+    },
+    {
+      "path": "client/Dockerfile",
+      "bytes": 1064,
+      "mtimeUtc": "2026-12-01T04:23:32.937Z",
+      "git": "untracked",
+      "sha256": "8ecba1b4ab7df3351d21e85a1e5554ef925e4d185701ab23fba3b71560514b7a"
+    },
+    {
+      "path": "client/eslint.config.mjs",
+      "bytes": 483,
+      "mtimeUtc": "2026-11-26T16:32:24.356Z",
+      "git": "tracked",
+      "sha256": "275a07c13fc7c83a652efcfa9fb6a207c451a2f5088e6793415ce44281285720"
+    },
+    {
+      "path": "client/hooks/query-keys.ts",
+      "bytes": 709,
+      "mtimeUtc": "2026-10-17T15:15:59.448Z",
+      "git": "tracked",
+      "sha256": "a874649c0a977f81da7b2063d0d6dd0b8560a54403674579ef807e724fa42c6b"
+    },
+    {
+      "path": "client/hooks/use-auth.ts",
+      "bytes": 2051,
+      "mtimeUtc": "2026-11-26T16:29:34.300Z",
+      "git": "tracked",
+      "sha256": "25d298b4a5832a94b1d4645b72b2edfb890d3fe22f759b6cbb08c2e3e227fe0e"
+    },
+    {
+      "path": "client/hooks/use-chat.ts",
+      "bytes": 5390,
+      "mtimeUtc": "2026-12-01T02:53:43.236Z",
+      "git": "tracked",
+      "sha256": "e9d61eadc63594ab829b84b354f11286aafac3d465f00095a5ff07fa4d892df6"
+    },
+    {
+      "path": "client/hooks/use-mobile.ts",
+      "bytes": 584,
+      "mtimeUtc": "2026-10-07T15:47:43.668Z",
+      "git": "tracked",
+      "sha256": "d2377fbad5ad2bdf7fa896a68c36ac8bf4aa74a974b2061f77b41ae58d623001"
+    },
+    {
+      "path": "client/hooks/use-repo.ts",
+      "bytes": 8211,
+      "mtimeUtc": "2026-11-30T11:45:49.078Z",
+      "git": "tracked",
+      "sha256": "036dd1a3df081790cb1a4b5d2cd720100edf7b1d81f9e77b6eb706699c4501aa"
+    },
+    {
+      "path": "client/lib/api.ts",
+      "bytes": 6642,
+      "mtimeUtc": "2026-12-01T02:53:45.955Z",
+      "git": "tracked",
+      "sha256": "9ea29b7b764ce903371e72658559f629fa94504e03277f4e6702796325fb4044"
+    },
+    {
+      "path": "client/lib/auth.ts",
+      "bytes": 542,
+      "mtimeUtc": "2026-11-26T16:29:30.174Z",
+      "git": "tracked",
+      "sha256": "2758f625f2486b198d3a7ee2d9198f251753739175b447dc1d231c9d637623e8"
+    },
+    {
+      "path": "client/lib/chat-attachments.ts",
+      "bytes": 2361,
+      "mtimeUtc": "2026-11-30T12:22:32.966Z",
+      "git": "tracked",
+      "sha256": "3d1957702cd4db0ce8abb2a4ea90ace447d9bc433d712f0dadb80e01cd172e27"
+    },
+    {
+      "path": "client/lib/dashboard-nav.ts",
+      "bytes": 1339,
+      "mtimeUtc": "2026-12-01T03:08:57.988Z",
+      "git": "tracked",
+      "sha256": "f240feb4f8ca1a94e450327a0ce71d9aaa285a2faeed2f2aa6152db73e0d192b"
+    },
+    {
+      "path": "client/lib/stream-chat.ts",
+      "bytes": 4134,
+      "mtimeUtc": "2026-12-01T02:53:44.682Z",
+      "git": "tracked",
+      "sha256": "d4f68eed6f527bd061edb9a430e16e8b6cd93bb5d6c533c2daf9b377aeacfcfd"
+    },
+    {
+      "path": "client/lib/utils.ts",
+      "bytes": 25,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "478739b1eed969267a388fc17db539b53aa66cf15a9467e475274b36de8783f2"
+    },
+    {
+      "path": "client/next-env.d.ts",
+      "bytes": 303,
+      "mtimeUtc": "2026-12-01T04:23:47.851Z",
+      "git": "ignored",
+      "sha256": "b8b3a344484b959af5e4e3fc1a1609dac3cb9ece0cdeb6c145be29bc4c491000"
+    },
+    {
+      "path": "client/next.config.ts",
+      "bytes": 898,
+      "mtimeUtc": "2026-12-01T04:23:31.010Z",
+      "git": "tracked",
+      "sha256": "b6aa9ec755abf5e346f11b3de0cca4d64803761e5290ac36ec02e14b66348716"
+    },
+    {
+      "path": "client/package-lock.json",
+      "bytes": 367668,
+      "mtimeUtc": "2026-11-30T11:39:33.044Z",
+      "git": "tracked",
+      "sha256": "46f6164d9ef90e9c4d0e2b6a616e8fadccab6ca8b8c1e5ddd8ce3d935ee0afd1"
+    },
+    {
+      "path": "client/package.json",
+      "bytes": 1290,
+      "mtimeUtc": "2026-11-30T11:39:32.339Z",
+      "git": "tracked",
+      "sha256": "5177a4e97737088015b2344b480c4f32f0c703cc1a1e4af430cd83283a70f5be"
+    },
+    {
+      "path": "client/playwright.config.ts",
+      "bytes": 718,
+      "mtimeUtc": "2026-11-30T12:24:15.984Z",
+      "git": "tracked",
+      "sha256": "0ea03c135c148dfdad23325607c8f86f20737948e783d740f04960168317103b"
+    },
+    {
+      "path": "client/playwright.production.config.ts",
+      "bytes": 427,
+      "mtimeUtc": "2026-12-01T04:51:56.540Z",
+      "git": "untracked",
+      "sha256": "cc886d8d0a83e120b8b117a5f26ac1bde9c834678c055ea369f88713d3fe20d7"
+    },
+    {
+      "path": "client/postcss.config.mjs",
+      "bytes": 101,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "7b299d3d3b16699ddda397c0b2373b3af4f25f8fc9ccc9b3d9e64ef083bc1c21"
+    },
+    {
+      "path": "client/proxy.ts",
+      "bytes": 1168,
+      "mtimeUtc": "2026-11-26T16:29:30.590Z",
+      "git": "tracked",
+      "sha256": "de72163b38982fa55632736a2c20f77db79260ebcea6bde1029215028dbd3d9f"
+    },
+    {
+      "path": "client/public/file.svg",
+      "bytes": 391,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4"
+    },
+    {
+      "path": "client/public/globe.svg",
+      "bytes": 1035,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+    },
+    {
+      "path": "client/public/next.svg",
+      "bytes": 1375,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc"
+    },
+    {
+      "path": "client/public/vercel.svg",
+      "bytes": 128,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4"
+    },
+    {
+      "path": "client/public/window.svg",
+      "bytes": 385,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1"
+    },
+    {
+      "path": "client/README.md",
+      "bytes": 7925,
+      "mtimeUtc": "2026-11-30T12:33:47.712Z",
+      "git": "tracked",
+      "sha256": "668037fbe7c4b2f581c4b02b18482d16b39887326c4374c5ac03ecc6ec6f3814"
+    },
+    {
+      "path": "client/test-results/.last-run.json",
+      "bytes": 45,
+      "mtimeUtc": "2026-12-01T04:54:56.564Z",
+      "git": "ignored",
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+      "path": "client/tests/auth.spec.ts",
+      "bytes": 9603,
+      "mtimeUtc": "2026-11-30T11:47:50.188Z",
+      "git": "tracked",
+      "sha256": "050cae89abe06c21632b5cbde1f338d8cc30bd3f690f0baec7a3db5cab40b9fa"
+    },
+    {
+      "path": "client/tests/chat-ui.spec.ts",
+      "bytes": 14426,
+      "mtimeUtc": "2026-12-01T02:44:11.979Z",
+      "git": "tracked",
+      "sha256": "2d5cf0e3b4d429e2ee2dcfa590dae705affbabac58f44c5e16c147101f4cdd87"
+    },
+    {
+      "path": "client/tests/dashboard-sidebar.spec.ts",
+      "bytes": 5727,
+      "mtimeUtc": "2026-12-01T03:16:51.375Z",
+      "git": "tracked",
+      "sha256": "839bd30dddedcc22f3860c8e1c09a9529a0906dad9bb73aa0a77c97a9b99a6e5"
+    },
+    {
+      "path": "client/tests/indexing.spec.ts",
+      "bytes": 26054,
+      "mtimeUtc": "2026-11-30T12:24:15.984Z",
+      "git": "tracked",
+      "sha256": "a07ae00b2a9ede49f48190f5f4f6afede8dca9a97eac76e6ba905975c72bfb62"
+    },
+    {
+      "path": "client/tests/stream-chat.spec.ts",
+      "bytes": 2890,
+      "mtimeUtc": "2026-11-30T11:31:00.975Z",
+      "git": "tracked",
+      "sha256": "24f5dc2e341759731cdfc090ab389a1667589f6ed3f40c5212b0a28f9e4a476b"
+    },
+    {
+      "path": "client/tests-deployment/smoke.spec.ts",
+      "bytes": 860,
+      "mtimeUtc": "2026-12-01T04:39:04.256Z",
+      "git": "untracked",
+      "sha256": "07141d8e3bb67199ba872aafbfac8a1ce7c0c446c33331b9fd37d1fed53aa8ea"
+    },
+    {
+      "path": "client/tsconfig.json",
+      "bytes": 700,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "fbff01604d6cb54694be707f26e7a0eb21a6ef796b888c6a1dab1839fa7c6ccc"
+    },
+    {
+      "path": "client/tsconfig.tsbuildinfo",
+      "bytes": 360555,
+      "mtimeUtc": "2026-12-01T04:32:11.971Z",
+      "git": "ignored",
+      "sha256": "d31dab68a22550a3fe8a26d96c613f7ea6c37cd4e02d0a21d2f2947e42003148"
+    },
+    {
+      "path": "docker/caddy/Caddyfile",
+      "bytes": 798,
+      "mtimeUtc": "2026-12-01T04:50:06.413Z",
+      "git": "untracked",
+      "sha256": "f93e8968e8ab3a5e9a74df8685fd68fc7f992d8ef3d7544518916d1943151fb7"
+    },
+    {
+      "path": "docker/caddy/Dockerfile",
+      "bytes": 214,
+      "mtimeUtc": "2026-12-01T04:27:48.732Z",
+      "git": "untracked",
+      "sha256": "8388f87d43006b0a6814612ca5835f1dbd4a6684c51faf39d57bf67d545ab54b"
+    },
+    {
+      "path": "docker/monitoring/alerts.yml",
+      "bytes": 1054,
+      "mtimeUtc": "2026-12-01T04:28:00.439Z",
+      "git": "untracked",
+      "sha256": "f07993267efc29d62bd5199b219bd698564d03ea613bd69f8925b4050e08ddc9"
+    },
+    {
+      "path": "docker/monitoring/prometheus.yml",
+      "bytes": 311,
+      "mtimeUtc": "2026-12-01T04:27:58.939Z",
+      "git": "untracked",
+      "sha256": "38c79a7644d94c0ac194c0ea728ad573679617aef37fa6876956232ba19e9b5b"
+    },
+    {
+      "path": "docker/postgres/init-extensions.sql",
+      "bytes": 125,
+      "mtimeUtc": "2026-10-06T15:15:18.294Z",
+      "git": "tracked",
+      "sha256": "e50e11541e7f080732b5801a0bfda2f5c0faad40d725b88b9aa0191dc4f702a2"
+    },
+    {
+      "path": "docker/postgres/production-init.sh",
+      "bytes": 1000,
+      "mtimeUtc": "2026-12-01T04:27:38.863Z",
+      "git": "untracked",
+      "sha256": "1b467d3afb70795b919cd4804c3e6b7102eaa9d31fcffc3ab666494920e1dc3e"
+    },
+    {
+      "path": "docker/tests/load.js",
+      "bytes": 973,
+      "mtimeUtc": "2026-12-01T04:51:55.948Z",
+      "git": "untracked",
+      "sha256": "7102dcfcd165845c4f6e63567ade5850176ad22f692e637d029ef15161d5f1f0"
+    },
+    {
+      "path": "docker-compose.dev.yml",
+      "bytes": 608,
+      "mtimeUtc": "2026-12-01T04:27:51.737Z",
+      "git": "untracked",
+      "sha256": "d97f43c885ab1964d18bd0fae6acfe81ed5e13deca96e7501f4c441bda7890dd"
+    },
+    {
+      "path": "docker-compose.yml",
+      "bytes": 6849,
+      "mtimeUtc": "2026-12-01T04:47:22.615Z",
+      "git": "tracked",
+      "sha256": "feb9bcaa5a4261f5914b3bcf44e0cb8b88985f76cdcf38f0c5d549264aa731bb"
+    },
+    {
+      "path": "docs/DOCKER_DEPLOYMENT.md",
+      "bytes": 25177,
+      "mtimeUtc": "2026-12-01T04:55:43.489Z",
+      "git": "untracked",
+      "sha256": "5a81a21f65fc6b634425fe7e10161f1f401a32e6e35c370c454347bd1a704e0c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 22608,
+      "mtimeUtc": "2026-12-01T04:40:44.017Z",
+      "git": "tracked",
+      "sha256": "dc634f86c9961180f234ad52bf9e6a2d8a03622d8c70f803fd87f9f02a2903e5"
+    },
+    {
+      "path": "scripts/docker/backup.ps1",
+      "bytes": 1380,
+      "mtimeUtc": "2026-12-01T04:32:38.567Z",
+      "git": "untracked",
+      "sha256": "45ac3ef66117fe5c0092cd937dfd17b067b66f6dbe917619eaa3d8f1f4ac1f37"
+    },
+    {
+      "path": "scripts/docker/common.ps1",
+      "bytes": 3220,
+      "mtimeUtc": "2026-12-01T04:34:01.572Z",
+      "git": "untracked",
+      "sha256": "48da23a531da4f3776940118c3039b859f28bc6a44d3e98c6aed76c36c238a75"
+    },
+    {
+      "path": "scripts/docker/deploy.ps1",
+      "bytes": 3781,
+      "mtimeUtc": "2026-12-01T04:32:40.027Z",
+      "git": "untracked",
+      "sha256": "8892e6890e296061ee1e3537846072b5ff615aa8feed050ac12dd7ac490689fa"
+    },
+    {
+      "path": "scripts/docker/init-secrets.ps1",
+      "bytes": 2418,
+      "mtimeUtc": "2026-12-01T04:34:13.601Z",
+      "git": "untracked",
+      "sha256": "10f582c18b31422398d5c45bc674889e6aa8aca316eb47e5879a800e4e13d9a2"
+    },
+    {
+      "path": "scripts/docker/integration.ps1",
+      "bytes": 3982,
+      "mtimeUtc": "2026-12-01T04:44:31.499Z",
+      "git": "untracked",
+      "sha256": "f93e536c2b6b908fa6a06e04d4fc0856c14f3ffbd220d20b9e6cb566b821b81e"
+    },
+    {
+      "path": "scripts/docker/lock-images.ps1",
+      "bytes": 1538,
+      "mtimeUtc": "2026-12-01T04:36:33.137Z",
+      "git": "untracked",
+      "sha256": "b3c0c3cdbe32c3e4bb440fe4df919d5c7b15033c3692b9f8d31a1b02d3627bd9"
+    },
+    {
+      "path": "scripts/docker/restore.ps1",
+      "bytes": 2187,
+      "mtimeUtc": "2026-12-01T04:32:39.329Z",
+      "git": "untracked",
+      "sha256": "a3870012e040650ec8f62cf6b0d67b5a59ddd5978196b55f46b795021d537b4e"
+    },
+    {
+      "path": "scripts/docker/rollback.ps1",
+      "bytes": 1140,
+      "mtimeUtc": "2026-12-01T04:32:40.708Z",
+      "git": "untracked",
+      "sha256": "1e652c0b3af4e158926b4e48781c5e182491c9431b7129dae65ce02dd2652dff"
+    },
+    {
+      "path": "scripts/docker/stop.ps1",
+      "bytes": 1105,
+      "mtimeUtc": "2026-12-01T04:44:32.549Z",
+      "git": "untracked",
+      "sha256": "0b248add7a9eb67cbf87b5c96b665c6c31fa7d06673df2ac21c6c7b5fb868b55"
+    },
+    {
+      "path": "scripts/docker/test.ps1",
+      "bytes": 4413,
+      "mtimeUtc": "2026-12-01T04:48:56.378Z",
+      "git": "untracked",
+      "sha256": "82789631e28c34c2155f10c460947dc24371f73bfb45cfa89952f02ef2f14d57"
+    },
+    {
+      "path": "server/.dockerignore",
+      "bytes": 44,
+      "mtimeUtc": "2026-12-01T04:23:34.632Z",
+      "git": "untracked",
+      "sha256": "ba2283e6769a16833f99ebd6c4d4f53c0b6ac0b5c84535c7f3510dba3e7a5e5d"
+    },
+    {
+      "path": "server/.env",
+      "bytes": 285,
+      "mtimeUtc": "2026-11-30T03:49:37.030Z",
+      "git": "ignored",
+      "integrity": "readable; sensitive fingerprint withheld"
+    },
+    {
+      "path": "server/.env.example",
+      "bytes": 967,
+      "mtimeUtc": "2026-11-30T03:50:24.227Z",
+      "git": "tracked",
+      "sha256": "b461cc61c71a51d4d8b492543f2a5badc5ae67c9b51f3b65827b1b06233841f8"
+    },
+    {
+      "path": "server/.gitattributes",
+      "bytes": 40,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "18be76f9008af08719be1d98d291e1286907ad6df86e7bd4e2dbed4ce0903fe8"
+    },
+    {
+      "path": "server/.gitignore",
+      "bytes": 433,
+      "mtimeUtc": "2026-11-29T15:26:21.039Z",
+      "git": "tracked",
+      "sha256": "44774f261ac8efd27dde51746a7704d4d4c76e1cebdbe9ce16c2001485c4abb5"
+    },
+    {
+      "path": "server/.idea/.gitignore",
+      "bytes": 238,
+      "mtimeUtc": "2026-10-07T03:03:22.374Z",
+      "git": "ignored",
+      "sha256": "4d4bf7821823e4011771702449065544347784ecf4cbde265125a36c0d8e31b0"
+    },
+    {
+      "path": "server/.idea/compiler.xml",
+      "bytes": 930,
+      "mtimeUtc": "2026-11-28T15:59:29.988Z",
+      "git": "ignored",
+      "sha256": "18ad8177b514c04f92e3615d48f0efe75a7180abb2ce253b97a0029f913496cb"
+    },
+    {
+      "path": "server/.idea/dataSources/9260466c-02a2-4689-ad6a-d9160071ebbe/storage_v2/_src_/database/aca.f3gBAA/schema/information_schema.FNRwLQ.meta",
+      "bytes": 76,
+      "mtimeUtc": "2026-10-07T03:09:56.404Z",
+      "git": "ignored",
+      "sha256": "e6cf15e6f4964b995820c55cdaa5f7bc04c3fc473fee48752c27deeafac35f34"
+    },
+    {
+      "path": "server/.idea/dataSources/9260466c-02a2-4689-ad6a-d9160071ebbe/storage_v2/_src_/database/aca.f3gBAA/schema/pg_catalog.0S1ZNQ.meta",
+      "bytes": 68,
+      "mtimeUtc": "2026-10-07T03:09:56.415Z",
+      "git": "ignored",
+      "sha256": "fa3e598dfed35f3b538bbe329e38958c033864e2d5178b42bddef10a2ec59051"
+    },
+    {
+      "path": "server/.idea/dataSources/9260466c-02a2-4689-ad6a-d9160071ebbe/storage_v2/_src_/database/aca.f3gBAA/schema/public.abK9xQ.meta",
+      "bytes": 63,
+      "mtimeUtc": "2026-10-07T03:09:55.515Z",
+      "git": "ignored",
+      "sha256": "1b3f0988fba92541442f73608ce84027c78e56d98582943f935698c61b201be4"
+    },
+    {
+      "path": "server/.idea/dataSources/9260466c-02a2-4689-ad6a-d9160071ebbe/storage_v2/_src_/database/aca.f3gBAA.meta",
+      "bytes": 6,
+      "mtimeUtc": "2026-10-07T03:09:55.470Z",
+      "git": "ignored",
+      "sha256": "c21b4922339ddb6e7e78db22dbb9becaf932ea1ec55f3ad503767657c9dd1920"
+    },
+    {
+      "path": "server/.idea/dataSources/9260466c-02a2-4689-ad6a-d9160071ebbe.xml",
+      "bytes": 432385,
+      "mtimeUtc": "2026-10-07T03:10:16.108Z",
+      "git": "ignored",
+      "sha256": "2ec7a5e2eda97a33080b6f446bc7e0393bae2e494a5c715d69b2594bc14b9119"
+    },
+    {
+      "path": "server/.idea/dataSources/data_sources_history.xml",
+      "bytes": 2557,
+      "mtimeUtc": "2026-11-30T10:11:45.873Z",
+      "git": "ignored",
+      "sha256": "a633270086d29ae2620709d6fc5464af5191d6f32bb4b84ccdeb2cc2996a891d"
+    },
+    {
+      "path": "server/.idea/dataSources.local.xml",
+      "bytes": 932,
+      "mtimeUtc": "2026-10-07T05:13:09.427Z",
+      "git": "ignored",
+      "sha256": "234a3aa2e85e03bd9a850ac95f8df339cb572b89bd2b813a26ad1dba48596c78"
+    },
+    {
+      "path": "server/.idea/dataSources.xml",
+      "bytes": 884,
+      "mtimeUtc": "2026-10-07T03:09:49.887Z",
+      "git": "ignored",
+      "sha256": "201d82b4f7794be2b80e23ed8bb5a640e4ae5fe2de0b7053b8b521c3c3cba5bf"
+    },
+    {
+      "path": "server/.idea/encodings.xml",
+      "bytes": 191,
+      "mtimeUtc": "2026-10-07T03:03:53.289Z",
+      "git": "ignored",
+      "sha256": "72bf29f40c3272669f3f6f48e0aeb9ff0b17fec9e4e41a3ffb43c4e42777f891"
+    },
+    {
+      "path": "server/.idea/jarRepositories.xml",
+      "bytes": 864,
+      "mtimeUtc": "2026-10-07T03:03:53.303Z",
+      "git": "ignored",
+      "sha256": "cc0f059f93a44575e2a909e9dd630777feb04ad028081d592d5906e8f588de3b"
+    },
+    {
+      "path": "server/.idea/misc.xml",
+      "bytes": 440,
+      "mtimeUtc": "2026-10-07T03:05:49.275Z",
+      "git": "ignored",
+      "sha256": "d6adb9f0a15b477f69687a00bc827329c5abe99442cd6cca88f23cfed0225c1e"
+    },
+    {
+      "path": "server/.idea/vcs.xml",
+      "bytes": 188,
+      "mtimeUtc": "2026-10-07T03:03:53.297Z",
+      "git": "ignored",
+      "sha256": "d0df76de3a966f51606b564edccc430dbc21c32ee5c3f35dccf95597fad81392"
+    },
+    {
+      "path": "server/.idea/workspace.xml",
+      "bytes": 11688,
+      "mtimeUtc": "2026-11-30T12:41:14.512Z",
+      "git": "ignored",
+      "sha256": "46c14efdc40099f9ad689b42e282ec6d0da48e895d1cfc0729fa02394c1f5ef9"
+    },
+    {
+      "path": "server/.mvn/wrapper/maven-wrapper.properties",
+      "bytes": 171,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "1f3cf0a7111d2b54736d1f89d7e93f1f143f8b3d5a58a5bb46e3b60b3eebd931"
+    },
+    {
+      "path": "server/Dockerfile",
+      "bytes": 1313,
+      "mtimeUtc": "2026-12-01T04:23:34.087Z",
+      "git": "untracked",
+      "sha256": "8075e8cb0797f8684935a5b7000898922e1037a136f93ad670c112a3f959f9ea"
+    },
+    {
+      "path": "server/mvnw",
+      "bytes": 11790,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02"
+    },
+    {
+      "path": "server/mvnw.cmd",
+      "bytes": 8481,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c"
+    },
+    {
+      "path": "server/pom.xml",
+      "bytes": 5699,
+      "mtimeUtc": "2026-12-01T04:23:35.405Z",
+      "git": "tracked",
+      "sha256": "06376bbfedce62275878f5cfdbfa2644efdf7ae63d4bb31c9fd3f87a290d8fdf"
+    },
+    {
+      "path": "server/README.md",
+      "bytes": 9384,
+      "mtimeUtc": "2026-12-01T04:39:13.618Z",
+      "git": "tracked",
+      "sha256": "9dae79dc5742f7f2e5ed49cda690294d25b13d84690c67605428eb992d23b9f0"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/config/AppConfig.java",
+      "bytes": 1170,
+      "mtimeUtc": "2026-12-01T04:23:49.909Z",
+      "git": "tracked",
+      "sha256": "7161dd6c5e6c3724f20e45f39ad57a73f5a6d05e0095866c955cb4a3f83996aa"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/config/CorsConfig.java",
+      "bytes": 1398,
+      "mtimeUtc": "2026-10-10T07:49:41.762Z",
+      "git": "tracked",
+      "sha256": "d7388bd1d1320e55c13f0d8f3c0843595a4ad3ee495bd234718e70438eb4dc51"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/config/CryptoConfig.java",
+      "bytes": 1935,
+      "mtimeUtc": "2026-10-16T15:06:59.517Z",
+      "git": "tracked",
+      "sha256": "3b814650ecc8b5da1166cf5b64c948915f67678195a8ca1fee6d8e389fc1f7b6"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/config/InterruptedIndexingRecovery.java",
+      "bytes": 1327,
+      "mtimeUtc": "2026-12-01T04:27:35.663Z",
+      "git": "untracked",
+      "sha256": "3319943ba100a58662d907ee4d016db7d536033f97d1980f54337711e08b4e50"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/config/OpenRouterConfig.java",
+      "bytes": 1396,
+      "mtimeUtc": "2026-11-30T03:58:02.592Z",
+      "git": "tracked",
+      "sha256": "16638e161a1db9e77bf0aaa5b227bc4c31efb7fc57ddfb0aed4624bda7af39a3"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/config/ProductionSessionConfig.java",
+      "bytes": 1159,
+      "mtimeUtc": "2026-12-01T04:23:40.578Z",
+      "git": "untracked",
+      "sha256": "608b70d7d14b02304d700f579bd819192efffd0570f9f3fafb6768c2e47254a8"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/config/SecurityConfig.java",
+      "bytes": 6662,
+      "mtimeUtc": "2026-12-01T04:23:38.468Z",
+      "git": "tracked",
+      "sha256": "68d94a1704cce6b7f0b4e1136f1eb99413c0bcb422a81fbf41ff17b981d5a808"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/controllers/AuthController.java",
+      "bytes": 1861,
+      "mtimeUtc": "2026-11-29T15:12:15.227Z",
+      "git": "tracked",
+      "sha256": "06b8de3f1fdbffc921f29226ea83df1d6b6add52baf3019fbbb4008f8b51c8fa"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/controllers/ChatController.java",
+      "bytes": 2112,
+      "mtimeUtc": "2026-11-30T08:25:45.762Z",
+      "git": "tracked",
+      "sha256": "f570b1278b4ed6953593954bda3d159b71b5c95a32945c167450889badfa8d72"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/controllers/RepoController.java",
+      "bytes": 2456,
+      "mtimeUtc": "2026-11-29T15:12:58.211Z",
+      "git": "tracked",
+      "sha256": "551b4c2e5109a0ac19cec5687de48a30d63182bd653b86309df61e3c99ad55c8"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/dto/ChatMessageRequest.java",
+      "bytes": 174,
+      "mtimeUtc": "2026-11-30T06:22:55.332Z",
+      "git": "tracked",
+      "sha256": "83d13bf1baa9dc8d8eeda21e0f7eac0b7832e6073e326ca982f1ed2179e91426"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/dto/ChatMessageResponse.java",
+      "bytes": 362,
+      "mtimeUtc": "2026-11-30T06:24:24.124Z",
+      "git": "tracked",
+      "sha256": "27695a9ae02e8fc4c78bef49814ebd78d81e0d263a6eceaf1675531ea996a1a0"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/dto/ChatSessionResponse.java",
+      "bytes": 307,
+      "mtimeUtc": "2026-11-30T12:20:30.821Z",
+      "git": "tracked",
+      "sha256": "c62cbc316f834cdeefc532e940b3a24d60f4c6c6ff799265108ca6dc8339c9c6"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/dto/CitationDto.java",
+      "bytes": 243,
+      "mtimeUtc": "2026-11-29T11:46:22.400Z",
+      "git": "tracked",
+      "sha256": "19c9d2f0ca28cc87c70365e008d19e9959f5b640246205ffa6cd2b3cff818696"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/dto/CreateChatSessionRequest.java",
+      "bytes": 292,
+      "mtimeUtc": "2026-11-30T08:25:47.839Z",
+      "git": "tracked",
+      "sha256": "60137f366ba1ae14e0adde94dc9929ad75e4ac3f892693cf9388aeec1409dbd9"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/dto/IndexStatusResponse.java",
+      "bytes": 461,
+      "mtimeUtc": "2026-11-30T11:20:34.151Z",
+      "git": "tracked",
+      "sha256": "508c277572a1d9cbc3809338d4efb9076b4bb48c8db1a6d5b1385794d3a94174"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/dto/RepositoryResponse.java",
+      "bytes": 710,
+      "mtimeUtc": "2026-11-28T02:27:09.039Z",
+      "git": "tracked",
+      "sha256": "23f34951aff0b34e4a568d6b8a843d74f6dd2a807e94174804dc081713c80bfb"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/dto/UserResponse.java",
+      "bytes": 240,
+      "mtimeUtc": "2026-10-15T03:36:34.468Z",
+      "git": "tracked",
+      "sha256": "ee5d37be40aaad6ec555fccc0d68b011db513b8af9f0a7a9671c4dd6b9f6125f"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/entity/ChatMessage.java",
+      "bytes": 973,
+      "mtimeUtc": "2026-11-30T05:52:14.748Z",
+      "git": "tracked",
+      "sha256": "ae6e74c2789baea18982687acc06064b89158ab2c585501d321ed41bdf8a17c4"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/entity/ChatSession.java",
+      "bytes": 952,
+      "mtimeUtc": "2026-11-30T08:25:48.902Z",
+      "git": "tracked",
+      "sha256": "d52af7040c674e580a6b1353f3eba1a2f2a1472761e1e176b2f10093cf1816e6"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/entity/IndexStatus.java",
+      "bytes": 132,
+      "mtimeUtc": "2026-11-27T11:06:50.050Z",
+      "git": "tracked",
+      "sha256": "aad78733fc3d9c58aebda9e1697238eb40f50b8387d0e7ee2c43088251626a83"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/entity/MessageRole.java",
+      "bytes": 105,
+      "mtimeUtc": "2026-11-30T05:50:11.097Z",
+      "git": "tracked",
+      "sha256": "3abf8c6eb796f34e12b68f01dc5ec90b9dba636b2b0b677dc4ab54373931da7d"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/entity/Repository.java",
+      "bytes": 2445,
+      "mtimeUtc": "2026-11-30T11:20:34.149Z",
+      "git": "tracked",
+      "sha256": "33c134c08e2f46142ec7e741cd78ac3c0e3fe5e379af980840b5572f50936a3e"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/entity/User.java",
+      "bytes": 1419,
+      "mtimeUtc": "2026-12-01T04:23:47.596Z",
+      "git": "tracked",
+      "sha256": "2e93ca32d6bc41038223978e9857cd06ec6ab3e6e588db8668711a765621e715"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/exceptions/BadRequestException.java",
+      "bytes": 351,
+      "mtimeUtc": "2026-10-08T03:44:25.802Z",
+      "git": "tracked",
+      "sha256": "90f810ac6c2f3a94fdad9b52945a77a9d231876402905eef483170d522ef56f2"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/exceptions/ConflictException.java",
+      "bytes": 188,
+      "mtimeUtc": "2026-11-29T15:12:56.987Z",
+      "git": "tracked",
+      "sha256": "d1d8611a001183cf38ce62ba4330ae19154b52c5b4cd1d7059f6f5fc3b175bb6"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/exceptions/GithubApiException.java",
+      "bytes": 388,
+      "mtimeUtc": "2026-11-28T03:56:32.739Z",
+      "git": "tracked",
+      "sha256": "598ffd5cf0ed9955ec6f7af6d67ffdf8f3ace6c5d84f41a4f8b0cd7d0ba62b67"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/exceptions/GlobalExceptionHandler.java",
+      "bytes": 4787,
+      "mtimeUtc": "2026-11-30T08:33:52.755Z",
+      "git": "tracked",
+      "sha256": "171df2ba38eafee6806693d5e7a63d81cb29eb1287c0494286fb004765d82b04"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/exceptions/InternalServerException.java",
+      "bytes": 467,
+      "mtimeUtc": "2026-10-08T03:56:47.135Z",
+      "git": "tracked",
+      "sha256": "c335a6a0b20180d30d1c3c0963883878180f50fcdbb241c2fab712c16a07b58e"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/exceptions/NotFoundException.java",
+      "bytes": 345,
+      "mtimeUtc": "2026-10-08T03:45:45.578Z",
+      "git": "tracked",
+      "sha256": "a731b13ea2e2f1bdf03cd7bb6b69ade2ffdf253079b97e2aec33a03542cd1792"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/exceptions/UnauthorizedException.java",
+      "bytes": 356,
+      "mtimeUtc": "2026-10-08T03:47:23.096Z",
+      "git": "tracked",
+      "sha256": "f4841f05a9824cdb8c05937982d0b5822eb7eb3e8a1972caf0cb1a10db026c14"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/repository/ChatMessageRepository.java",
+      "bytes": 921,
+      "mtimeUtc": "2026-11-30T12:33:47.687Z",
+      "git": "tracked",
+      "sha256": "37562438fe491ea9f1cebb08c1b78c3817f9156fce616abb60b930688ba4bbc8"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/repository/ChatSessionRepository.java",
+      "bytes": 516,
+      "mtimeUtc": "2026-11-30T08:25:50.660Z",
+      "git": "tracked",
+      "sha256": "67c3b04af2d086d52e4bee02b672732f03ce893c97adea73b9383dcbdee192e6"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/repository/RepoRepository.java",
+      "bytes": 904,
+      "mtimeUtc": "2026-11-29T15:12:56.549Z",
+      "git": "tracked",
+      "sha256": "2e2c5aa4f3f2a9a8ec1f54672b721a0fc88f2b2a2a6f4b5aa78d1245befac150"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/repository/UserRepository.java",
+      "bytes": 346,
+      "mtimeUtc": "2026-10-08T14:53:36.325Z",
+      "git": "tracked",
+      "sha256": "79a4b5c6dbaabb6dfe3df04fe7fcfe838e4d4d31046497f803bb118c4318d344"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/security/AppUserPrincipal.java",
+      "bytes": 1375,
+      "mtimeUtc": "2026-12-01T04:23:42.987Z",
+      "git": "tracked",
+      "sha256": "66c69edc6ecfcf452127626102831a5ebb0bb8a48ce85b8622cc543e0ecbca17"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/security/CurrentUser.java",
+      "bytes": 711,
+      "mtimeUtc": "2026-11-26T16:31:29.330Z",
+      "git": "tracked",
+      "sha256": "b7989c9a260d52d73d2591122480374a412a30902eb9b254bbcb3d3e08f36f1f"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/security/GithubOAuth2UserService.java",
+      "bytes": 2071,
+      "mtimeUtc": "2026-11-26T16:31:28.831Z",
+      "git": "tracked",
+      "sha256": "8c6e858d49709cabe41129e8f2e5aa7c1774d1b50acb9714a064553241440839"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/ServerApplication.java",
+      "bytes": 335,
+      "mtimeUtc": "2026-10-07T03:02:49.937Z",
+      "git": "tracked",
+      "sha256": "ed09660f06fe680686fc5a2c047c15262ece83c240fdcb47d485d8b20c2921dc"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ai/ChatPromptBuilder.java",
+      "bytes": 883,
+      "mtimeUtc": "2026-11-30T08:35:44.231Z",
+      "git": "tracked",
+      "sha256": "808d282d7e1143dfc6d02028ba6288933475f490e3728ee5f7dff21bde1f01f2"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ai/ChatStreamHandler.java",
+      "bytes": 6044,
+      "mtimeUtc": "2026-11-30T08:28:26.082Z",
+      "git": "tracked",
+      "sha256": "80ce3a913d31a7e7f397f23546ed018e26e1d90e3f0a2d486c22386b99ee7f4c"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ai/CitationMapper.java",
+      "bytes": 2131,
+      "mtimeUtc": "2026-11-30T08:29:12.340Z",
+      "git": "tracked",
+      "sha256": "2ea1f7de108be93e657eae84532b7f09e22610aedbab89d4fab4826081dcc9c3"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ai/CodeContextRetriever.java",
+      "bytes": 1673,
+      "mtimeUtc": "2026-11-29T14:45:09.726Z",
+      "git": "tracked",
+      "sha256": "eb914accc39efa19c78cce5c3b794eae96add29e4f6191accf4f01c5496af1b9"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ai/OpenRouterErrors.java",
+      "bytes": 1948,
+      "mtimeUtc": "2026-11-30T03:58:02.953Z",
+      "git": "tracked",
+      "sha256": "50b2a4f3a09e8c6ea11ae5198cc2f92fb73f64e697bb23fb491d7ad9b7a1490f"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ai/OpenRouterHttpInterceptor.java",
+      "bytes": 11767,
+      "mtimeUtc": "2026-11-30T03:58:02.312Z",
+      "git": "tracked",
+      "sha256": "199a255c81ba6449fcad66a54ec42dddfd4c628fdec7453c18f8f1c086d159f7"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ai/OpenRouterRateLimiter.java",
+      "bytes": 2648,
+      "mtimeUtc": "2026-11-30T03:47:35.149Z",
+      "git": "tracked",
+      "sha256": "a615fad9c56e076bc2743f0d8a0eb5f1b5c9f4e0f141f209292d4734b400937f"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ai/RagSettings.java",
+      "bytes": 295,
+      "mtimeUtc": "2026-11-28T15:36:13.179Z",
+      "git": "tracked",
+      "sha256": "6b39a0e85b1ad2504e9b3947fed737b7ddaa76a2b8a36ce6ba450427af47387b"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ai/RetrievedContext.java",
+      "bytes": 244,
+      "mtimeUtc": "2026-11-29T14:41:38.277Z",
+      "git": "tracked",
+      "sha256": "228f957e3c04c0a4f6c6e1b99eff5815fa2aaa491b43f6d8214d0dad7c8b548a"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/ChatService.java",
+      "bytes": 7046,
+      "mtimeUtc": "2026-11-30T12:20:30.824Z",
+      "git": "tracked",
+      "sha256": "2e0557727abfe3ac434e7f0dffb2423a17bbb4a938980a1f6ab98300ff583aa4"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/github/GithubApiClient.java",
+      "bytes": 6085,
+      "mtimeUtc": "2026-11-29T15:13:00.122Z",
+      "git": "tracked",
+      "sha256": "afe1b00137393ef180ae8277d8fa6b2d4e45c36d918ec04c4baf8052cd2b4e9a"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/github/GithubRateLimiter.java",
+      "bytes": 729,
+      "mtimeUtc": "2026-11-28T03:57:34.980Z",
+      "git": "tracked",
+      "sha256": "6a11876d8132963fd920f4b606a9518e498623b44c16d283ea8add407412d4eb"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/indexing/CodeChunker.java",
+      "bytes": 2563,
+      "mtimeUtc": "2026-11-29T10:46:58.703Z",
+      "git": "tracked",
+      "sha256": "81371bf49e8b6435244a4bdd17cb7745615ffbd6ad38e82f84b1320d1cf7edd5"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/indexing/CodeFileFilter.java",
+      "bytes": 3167,
+      "mtimeUtc": "2026-11-28T12:49:01.274Z",
+      "git": "tracked",
+      "sha256": "9c5879be0d1fb44fddfd8216cb32ec2fe6bf739bb79064e1f4e19c581035997e"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/indexing/IndexingService.java",
+      "bytes": 8317,
+      "mtimeUtc": "2026-11-30T11:20:34.154Z",
+      "git": "tracked",
+      "sha256": "660908e2e2564ac431ed89ef8ee04ee3a7e8cecdf0a1890e3c827bc785ca4cf7"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/RepoService.java",
+      "bytes": 5792,
+      "mtimeUtc": "2026-11-30T11:20:34.152Z",
+      "git": "tracked",
+      "sha256": "5dbd5597a806dec94f8fe3f1bc150532000fd50dd53841a9b6677a1c694bd2b3"
+    },
+    {
+      "path": "server/src/main/java/ai_codebase_assistence/server/services/UserService.java",
+      "bytes": 3797,
+      "mtimeUtc": "2026-10-09T16:32:47.547Z",
+      "git": "tracked",
+      "sha256": "4c43ae492e111d79e1c57c5074d3ee442aad34182f11453f2d088d15b9c6b03b"
+    },
+    {
+      "path": "server/src/main/resources/application-prod.properties",
+      "bytes": 1071,
+      "mtimeUtc": "2026-12-01T04:23:37.194Z",
+      "git": "untracked",
+      "sha256": "b9bdca764267bd67348c5a7abbca33365b392ebef97d563c2c95fb73f870af56"
+    },
+    {
+      "path": "server/src/main/resources/application.properties",
+      "bytes": 3152,
+      "mtimeUtc": "2026-12-01T04:23:35.986Z",
+      "git": "tracked",
+      "sha256": "36ea0772845e31760a6081056fb2f73718ae9f8697635d08c9f95756c8eb6ebb"
+    },
+    {
+      "path": "server/src/main/resources/db/migration/V1__application_schema.sql",
+      "bytes": 2109,
+      "mtimeUtc": "2026-12-01T04:27:34.594Z",
+      "git": "untracked",
+      "sha256": "7a839958fb3d4465a403968f2de52ae7b2cf2a8fa551426a933c91e519242fd5"
+    },
+    {
+      "path": "server/src/main/resources/db/migration/V2__persistent_sessions.sql",
+      "bytes": 836,
+      "mtimeUtc": "2026-12-01T04:27:35.009Z",
+      "git": "untracked",
+      "sha256": "99cca9930db0ad6a1010227160c0802bc98d2c59f95e68f03d755c0984d18669"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/ChatIntegrationTests.java",
+      "bytes": 20536,
+      "mtimeUtc": "2026-11-30T12:25:59.120Z",
+      "git": "tracked",
+      "sha256": "8c3ae59b2e8b35d705af41b8d146e608511307c1ccefc19a7a44d937db9e5d81"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/security/AuthFlowTests.java",
+      "bytes": 7919,
+      "mtimeUtc": "2026-11-26T16:34:58.255Z",
+      "git": "tracked",
+      "sha256": "d1e855f36e9db8ca7fe3c801e807d8c85662d123ea1d347d8dd15333e57175c0"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/security/RepoIndexingWebTests.java",
+      "bytes": 5470,
+      "mtimeUtc": "2026-11-29T15:16:14.459Z",
+      "git": "tracked",
+      "sha256": "60f83a9ce686803b21eeb6b355a2ecc5b988727b55494882420a58a993be5dbb"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/security/SessionSerializationTests.java",
+      "bytes": 1613,
+      "mtimeUtc": "2026-12-01T04:27:37.011Z",
+      "git": "untracked",
+      "sha256": "65af6a8e1cbaee91a4c728d7c7a91a20dd75dbde25f5b7341135edc7e5da07ca"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/ServerApplicationTests.java",
+      "bytes": 945,
+      "mtimeUtc": "2026-11-30T03:55:28.039Z",
+      "git": "tracked",
+      "sha256": "bee904391a80f5585d6c9bef61a08789031156d4ca3ae4c5473de12320b8111e"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/services/ai/OpenRouterIntegrationTests.java",
+      "bytes": 20393,
+      "mtimeUtc": "2026-11-30T03:58:03.528Z",
+      "git": "tracked",
+      "sha256": "04f781fb257e98fbc30f4757ee864d15ca09093ca77af3113b87801833ff08ea"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/services/ai/OpenRouterLiveTests.java",
+      "bytes": 1951,
+      "mtimeUtc": "2026-11-30T03:52:58.015Z",
+      "git": "tracked",
+      "sha256": "e868a68ea078d2b5ffe55808f31f9a95e305f4ba48717fa8f41df46f6f75fe04"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/services/ai/OpenRouterRateLimiterTests.java",
+      "bytes": 2416,
+      "mtimeUtc": "2026-11-30T03:50:25.519Z",
+      "git": "tracked",
+      "sha256": "89fd5c80e0bc9664e05f90e8924c5bb5dc6739c6a7f3fa2ae4837c7f42d0d329"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/services/indexing/IndexingClaimTests.java",
+      "bytes": 4156,
+      "mtimeUtc": "2026-11-29T15:19:53.195Z",
+      "git": "tracked",
+      "sha256": "89eaf2f06ec6cb7c5ad3bb4ea5fbbc0aaa931e1aba9bed16134f894634fafde2"
+    },
+    {
+      "path": "server/src/test/java/ai_codebase_assistence/server/services/indexing/IndexingServiceTests.java",
+      "bytes": 9575,
+      "mtimeUtc": "2026-11-30T11:28:40.973Z",
+      "git": "tracked",
+      "sha256": "f1c5df0e4a43a5c0fc640e9389b6d9512649a9273c8602e99aaf10e7403b5acc"
+    },
+    {
+      "path": "server/target/server-0.0.1-SNAPSHOT.jar",
+      "bytes": 151262884,
+      "mtimeUtc": "2026-11-30T08:36:10.019Z",
+      "git": "ignored",
+      "sha256": "82a6360452e39c3c8ee44d68bc1004edeed2b785e64a07967da4043fb70f2e36"
+    },
+    {
+      "path": "server/target/server-0.0.1-SNAPSHOT.jar.original",
+      "bytes": 110461,
+      "mtimeUtc": "2026-11-30T08:36:00.816Z",
+      "git": "ignored",
+      "sha256": "ac72c7710d19b86d7313cd9209f78600168c0c8a3ad09846d89c61386da130b1"
+    },
+    {
+      "path": "server/target/surefire-reports/ai_codebase_assistence.server.ChatIntegrationTests.txt",
+      "bytes": 355,
+      "mtimeUtc": "2026-11-30T12:26:42.215Z",
+      "git": "ignored",
+      "sha256": "f05f76b128b64da2840e72db6f5f002ba905625ae71b2badf355c754eda3c8a0"
+    },
+    {
+      "path": "server/target/surefire-reports/ai_codebase_assistence.server.security.AuthFlowTests.txt",
+      "bytes": 358,
+      "mtimeUtc": "2026-11-30T08:35:37.794Z",
+      "git": "ignored",
+      "sha256": "10ebc3c9cc7c696275e8a332ad77e3ba067eb9044b6510d61fadc5803d3cf4c9"
+    },
+    {
+      "path": "server/target/surefire-reports/ai_codebase_assistence.server.security.RepoIndexingWebTests.txt",
+      "bytes": 372,
+      "mtimeUtc": "2026-11-30T11:32:52.500Z",
+      "git": "ignored",
+      "sha256": "660adc340938ac0c1a92eaf562447f829a41680dcace1dc91456d692e5683675"
+    },
+    {
+      "path": "server/target/surefire-reports/ai_codebase_assistence.server.ServerApplicationTests.txt",
+      "bytes": 358,
+      "mtimeUtc": "2026-11-30T08:35:42.096Z",
+      "git": "ignored",
+      "sha256": "2b393943b47e0a70774e10b78f59e3b2a1c42bf0b03edbd3c2da6f25f9257f08"
+    },
+    {
+      "path": "server/target/surefire-reports/ai_codebase_assistence.server.services.ai.OpenRouterIntegrationTests.txt",
+      "bytes": 391,
+      "mtimeUtc": "2026-11-30T08:35:54.470Z",
+      "git": "ignored",
+      "sha256": "be8b7ea34fe7ae26122e65c4cafff2b0202864309b2a6f901038dbdc4fdbbf98"
+    },
+    {
+      "path": "server/target/surefire-reports/ai_codebase_assistence.server.services.ai.OpenRouterLiveTests.txt",
+      "bytes": 376,
+      "mtimeUtc": "2026-11-30T08:35:54.667Z",
+      "git": "ignored",
+      "sha256": "0823c4f4bd95d3abc24653e77626a39a6c3e4cea1b68728855ee8d308d3b9d4b"
+    },
+    {
+      "path": "server/target/surefire-reports/ai_codebase_assistence.server.services.ai.OpenRouterRateLimiterTests.txt",
+      "bytes": 390,
+      "mtimeUtc": "2026-11-30T08:35:54.725Z",
+      "git": "ignored",
+      "sha256": "c7db94b8b1167bd070ce7db563512e2f6336b685f10b7b3b96c78692fa4b2fb1"
+    },
+    {
+      "path": "server/target/surefire-reports/ai_codebase_assistence.server.services.indexing.IndexingClaimTests.txt",
+      "bytes": 386,
+      "mtimeUtc": "2026-11-30T08:35:56.061Z",
+      "git": "ignored",
+      "sha256": "a16f2433500428e742551208b5cbedd460ca2d85b9fb6b9c9edc20d0d946e9cb"
+    },
+    {
+      "path": "server/target/surefire-reports/ai_codebase_assistence.server.services.indexing.IndexingServiceTests.txt",
+      "bytes": 390,
+      "mtimeUtc": "2026-11-30T11:32:56.202Z",
+      "git": "ignored",
+      "sha256": "54f051c9e1279919a3a96341b0ab07dc2f976f755eaf9a1b9206251ae480b5b3"
+    },
+    {
+      "path": "server/target/surefire-reports/TEST-ai_codebase_assistence.server.ChatIntegrationTests.xml",
+      "bytes": 71512,
+      "mtimeUtc": "2026-11-30T12:26:42.281Z",
+      "git": "ignored",
+      "sha256": "d8afbe3ee5d008dd6dc57724f9b582e9547daddd95438bc50b2e383bc9711678"
+    },
+    {
+      "path": "server/target/surefire-reports/TEST-ai_codebase_assistence.server.security.AuthFlowTests.xml",
+      "bytes": 61370,
+      "mtimeUtc": "2026-11-30T08:35:38.172Z",
+      "git": "ignored",
+      "sha256": "0cc8573b4d4b1f59228c293f3f6039378697131a2143c53eee1ebaa7c295708a"
+    },
+    {
+      "path": "server/target/surefire-reports/TEST-ai_codebase_assistence.server.security.RepoIndexingWebTests.xml",
+      "bytes": 59653,
+      "mtimeUtc": "2026-11-30T11:32:52.892Z",
+      "git": "ignored",
+      "sha256": "92200f5cbf89a774db7dd69c0d660b3140fa473d47ed161a714f6082e05d78db"
+    },
+    {
+      "path": "server/target/surefire-reports/TEST-ai_codebase_assistence.server.ServerApplicationTests.xml",
+      "bytes": 61599,
+      "mtimeUtc": "2026-11-30T08:35:42.239Z",
+      "git": "ignored",
+      "sha256": "fdd3b1566f80464ccf9a35eca2c2c2ba0d451588fc7dbba64ff22230f24c1995"
+    },
+    {
+      "path": "server/target/surefire-reports/TEST-ai_codebase_assistence.server.services.ai.OpenRouterIntegrationTests.xml",
+      "bytes": 96199,
+      "mtimeUtc": "2026-11-30T08:35:54.661Z",
+      "git": "ignored",
+      "sha256": "17177203b554c8abc542a72626ae3e75b8976e1d7e0efbb802cffeffdfe14c2e"
+    },
+    {
+      "path": "server/target/surefire-reports/TEST-ai_codebase_assistence.server.services.ai.OpenRouterLiveTests.xml",
+      "bytes": 57164,
+      "mtimeUtc": "2026-11-30T08:35:54.719Z",
+      "git": "ignored",
+      "sha256": "a00dbad25f3c4aba1ac4f2da594ab60509b52fecd2e1740216994ce9ded63d8b"
+    },
+    {
+      "path": "server/target/surefire-reports/TEST-ai_codebase_assistence.server.services.ai.OpenRouterRateLimiterTests.xml",
+      "bytes": 57544,
+      "mtimeUtc": "2026-11-30T08:35:54.775Z",
+      "git": "ignored",
+      "sha256": "bde2e17f8caf3c9eec71c2a2ec850b30210165da78828790ea7718387b270992"
+    },
+    {
+      "path": "server/target/surefire-reports/TEST-ai_codebase_assistence.server.services.indexing.IndexingClaimTests.xml",
+      "bytes": 58842,
+      "mtimeUtc": "2026-11-30T08:35:56.191Z",
+      "git": "ignored",
+      "sha256": "3866fe9ec5d338ebf90d89fd68c930a8a852de46a687da8f96ae9d19f82d35ce"
+    },
+    {
+      "path": "server/target/surefire-reports/TEST-ai_codebase_assistence.server.services.indexing.IndexingServiceTests.xml",
+      "bytes": 84270,
+      "mtimeUtc": "2026-11-30T11:32:56.413Z",
+      "git": "ignored",
+      "sha256": "a37f85bb2ae3eb719e92a08d961443422af107b57fdf40818534dff67569f15a"
+    }
+  ],
+  "verification": {
+    "yamlParsed": [
+      "docker-compose.yml",
+      "docker-compose.dev.yml",
+      "docker/monitoring/prometheus.yml",
+      "docker/monitoring/alerts.yml",
+      ".github/workflows/docker.yml"
+    ],
+    "tsconfigParseError": null,
+    "typescript": {
+      "files": 128,
+      "syntaxErrors": []
+    },
+    "installedPackages": {
+      "packageLockEntries": 661,
+      "installedLockEntries": 581,
+      "absentRequired": [],
+      "absentOptional": 80,
+      "installedVersionMismatch": [],
+      "missingInstalledManifests": []
+    },
+    "hostNext": {
+      "requiredFiles": 17,
+      "missing": [],
+      "standaloneServer": false
+    },
+    "generatedTreeFingerprints": {
+      "algorithm": "Per root: recursive ascending ordinal basename traversal. SHA-256 over UTF-8 relative path + NUL + lowercase hex file SHA-256 + LF for each regular file.",
+      "groups": {
+        "client/node_modules": {
+          "files": 47071,
+          "bytes": 555389571,
+          "treeSha256": "0a97f9e6de9085b09cc78abfbb9c8463895398fb3957083f34a6e80047bb52ff"
+        },
+        "client/.next": {
+          "files": 1851,
+          "bytes": 743859153,
+          "treeSha256": "10caa655e6e1b989db7466deb56a72b9bfad2e097cc07f3d0af3aeddaed45668"
+        },
+        "server/target": {
+          "files": 110,
+          "bytes": 152382583,
+          "treeSha256": "e64c2616e28af42130a67e378260eee7605fbfd99f1d5b32292bd463b0791f7b"
+        }
+      },
+      "readErrors": []
+    },
+    "releaseSnapshot": {
+      "effectiveSettingsMatch": true,
+      "imagePins": {
+        "NODE_IMAGE": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+        "JAVA_BUILD_IMAGE": "eclipse-temurin@sha256:92587adbac1fd834b99eec8f7730ea84cd31e950f298655c43097f156a5583ca",
+        "JAVA_RUNTIME_IMAGE": "eclipse-temurin@sha256:e7c82c0971967388515e64f063e4dd5a162c5250991ba514a3f33d2146037185",
+        "CADDY_IMAGE": "caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+        "POSTGRES_IMAGE": "pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
+        "PROMETHEUS_IMAGE": "prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06"
+      },
+      "validPins": 6,
+      "recordedApplicationIds": {
+        "edge": "sha256:f799bef1aa70facb471e85a84423b34355a914751d883c68baa261c42c725010",
+        "server": "sha256:1a98b76291e47b9f2b120554f27c3569cbd3c1546d2aa1c2ba07df37a3e25632",
+        "client": "sha256:51759e342b3dbc09273d0322ccc53cc873a5dcc24fd4a410d2661d91ce92afab"
+      },
+      "infraHashesMatch": true,
+      "snapshotRefExists": true
+    },
+    "nextGeneratedSyntax": {
+      "tested": {
+        "JSON": 520,
+        "JavaScript": 434,
+        "TypeScript": 8
+      },
+      "invalid": [
+        {
+          "path": "client/.next/dev/types/routes.d.ts",
+          "issue": "';' expected.",
+          "sha256": "90d25ca7a8f420034252c1f4e0750981901a87d41d9f38a6c936b64d6e20e5c4"
+        },
+        {
+          "path": "client/.next/dev/types/validator.ts",
+          "issue": "Declaration or statement expected.",
+          "sha256": "45308c24cc17fce76f2ec9bf51b591687b5cd224506ee0919b8eab3198a7c8e5"
+        }
+      ],
+      "binaryCacheNote": "Opaque cache pages were fingerprinted and read in full; no semantic validator applied."
+    },
+    "databaseArchive": {
+      "path": ".deploy/integration/832171da4f/integration.dump",
+      "bytes": 20765,
+      "sidecarMatches": true,
+      "sha256": "c28039696ce7887ae60210c14236cf50dd07a0cc364b466f11e4814ff2331067",
+      "sourceDatabase": "PostgreSQL 16.16",
+      "database": "aca",
+      "format": "custom, version 1.15-0, gzip",
+      "tocEntries": 48,
+      "pgRestoreListExit": 0,
+      "pgRestoreDecodeAllExit": 0,
+      "restoredIntoDatabaseDuringAudit": false,
+      "flyway": {
+        "V1": {
+          "success": true,
+          "checksum": -1653107415,
+          "currentFileMatches": true
+        },
+        "V2": {
+          "success": true,
+          "checksum": 585644420,
+          "currentFileMatches": true
+        }
+      },
+      "integrationSeedStatus": "FAILED"
+    },
+    "lint": {
+      "files": 129,
+      "errors": 3,
+      "warnings": 1,
+      "findings": [
+        [
+          "client/components/ui/ModeToggle.tsx",
+          20,
+          "react-hooks/set-state-in-effect"
+        ],
+        [
+          "client/components/ui/carousel.tsx",
+          98,
+          "react-hooks/set-state-in-effect"
+        ],
+        [
+          "client/hooks/use-mobile.ts",
+          14,
+          "react-hooks/set-state-in-effect"
+        ],
+        [
+          "client/app/page.tsx",
+          1,
+          "@typescript-eslint/no-unused-vars (warning)"
+        ]
+      ]
+    },
+    "checks": {
+      "gitFsckExit": 0,
+      "gitFsckNotes": "Dangling objects reported",
+      "powerShellScriptsParsed": 10,
+      "jarCrcChecksPassed": 2,
+      "postgresInitShellParseExit": 0,
+      "tscNoEmitExit": 1,
+      "surefireTests": 73,
+      "surefireSkipped": 1,
+      "surefireFailures": 0,
+      "surefireErrors": 0
+    }
+  },
+  "auditDateLocal": "2026-12-02",
+  "runtime": {
+    "context": "desktop-linux",
+    "engineId": "2c48bd33-bb01-4586-b345-57c020ce1b17",
+    "engineVersion": "29.10.1",
+    "os": "linux",
+    "arch": "x86_64",
+    "memoryBytes": 2058289152,
+    "cpus": 8,
+    "containerCount": 0,
+    "running": 0,
+    "stopped": 0,
+    "paused": 0,
+    "containers": [],
+    "volumeNames": [],
+    "composeProjects": [],
+    "networks": [
+      {
+        "name": "bridge",
+        "id": "c066ef1f219248afc2703af3858a0616183a850791855e33bb9443e8f47a8497",
+        "driver": "bridge",
+        "scope": "local",
+        "ipam": [
+          {
+            "Subnet": "172.17.0.0/16",
+            "Gateway": "172.17.0.1"
+          }
+        ],
+        "internal": false,
+        "endpoints": 0
+      },
+      {
+        "name": "host",
+        "id": "39e3862af3944072d99b7cb4db6308fd5edd0c7cfb5312aa60b7f671d79f124c",
+        "driver": "host",
+        "scope": "local",
+        "ipam": null,
+        "internal": false,
+        "endpoints": 0
+      },
+      {
+        "name": "none",
+        "id": "ccba0bed81d2a271485fc0ffb310c05bfc29ab1683bfda7aeb5cece872fe743d",
+        "driver": "null",
+        "scope": "local",
+        "ipam": null,
+        "internal": false,
+        "endpoints": 0
+      }
+    ],
+    "allImageIds": [
+      "sha256:ace863afa68a13560603dc7366fad0adb4f5ddd0a21c8f06418195f32e03fa08"
+    ],
+    "localImage": {
+      "tags": "pgvector/pgvector:0.8.7-pg19-trixie",
+      "repoDigests": "pgvector/pgvector@sha256:ace863afa68a13560603dc7366fad0adb4f5ddd0a21c8f06418195f32e03fa08",
+      "id": "sha256:ace863afa68a13560603dc7366fad0adb4f5ddd0a21c8f06418195f32e03fa08",
+      "sizeBytes": 681923002,
+      "os": "linux",
+      "arch": "amd64",
+      "layers": 14
+    },
+    "dockerDiskUsage": [
+      {
+        "Active": "0",
+        "Reclaimable": "681.9MB (99%)",
+        "Size": "681.9MB",
+        "TotalCount": "1",
+        "Type": "Images"
+      },
+      {
+        "Active": "0",
+        "Reclaimable": "0B",
+        "Size": "0B",
+        "TotalCount": "0",
+        "Type": "Containers"
+      },
+      {
+        "Active": "0",
+        "Reclaimable": "0B",
+        "Size": "0B",
+        "TotalCount": "0",
+        "Type": "Local Volumes"
+      },
+      {
+        "Active": "0",
+        "Reclaimable": "0B",
+        "Size": "0B",
+        "TotalCount": "0",
+        "Type": "Build Cache"
+      }
+    ],
+    "buildHistory": [],
+    "contextAliases": [
+      "default",
+      "desktop-linux"
+    ],
+    "recordedAfterArchiveToolsRemoved": true
+  },
+  "sourceHead": "9b7e9b87e5eedfc8a3aed2b1d18cdd9684ab97ec",
+  "modifiedTrackedPaths": [
+    "README.md",
+    "client/next.config.ts",
+    "docker-compose.yml",
+    "server/pom.xml",
+    "server/src/main/java/ai_codebase_assistence/server/config/AppConfig.java",
+    "server/src/main/java/ai_codebase_assistence/server/config/SecurityConfig.java",
+    "server/src/main/java/ai_codebase_assistence/server/entity/User.java",
+    "server/src/main/java/ai_codebase_assistence/server/security/AppUserPrincipal.java",
+    "server/src/main/resources/application.properties"
+  ],
+  "declaredTopology": {
+    "productionTemplateWithMonitoring": {
+      "project": "aca-prod",
+      "services": {
+        "client": {
+          "image": "aca/client:replace-with-git-sha",
+          "buildContext": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\client",
+          "networks": [
+            "application"
+          ],
+          "ports": [],
+          "mounts": [],
+          "tmpfs": [
+            "/tmp:size=64m,mode=1777,noexec,nosuid",
+            "/app/.next/cache:size=128m,uid=10001,gid=10001,mode=0700"
+          ],
+          "secretNames": [],
+          "dependsOn": {
+            "server": {
+              "condition": "service_healthy",
+              "required": true
+            }
+          }
+        },
+        "edge": {
+          "image": "aca/edge:replace-with-git-sha",
+          "buildContext": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\docker\\caddy",
+          "networks": [
+            "application",
+            "public"
+          ],
+          "ports": [
+            {
+              "mode": "ingress",
+              "host_ip": "0.0.0.0",
+              "target": 80,
+              "published": "80",
+              "protocol": "tcp"
+            },
+            {
+              "mode": "ingress",
+              "host_ip": "0.0.0.0",
+              "target": 443,
+              "published": "443",
+              "protocol": "tcp"
+            },
+            {
+              "mode": "ingress",
+              "host_ip": "0.0.0.0",
+              "target": 443,
+              "published": "443",
+              "protocol": "udp"
+            }
+          ],
+          "mounts": [
+            {
+              "type": "bind",
+              "source": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\docker\\caddy\\Caddyfile",
+              "target": "/etc/caddy/Caddyfile",
+              "read_only": true,
+              "bind": {}
+            },
+            {
+              "type": "bind",
+              "source": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\.deploy\\control",
+              "target": "/etc/caddy/control",
+              "read_only": true,
+              "bind": {}
+            },
+            {
+              "type": "volume",
+              "source": "caddy_data",
+              "target": "/data",
+              "volume": {}
+            },
+            {
+              "type": "volume",
+              "source": "caddy_config",
+              "target": "/config",
+              "volume": {}
+            }
+          ],
+          "tmpfs": [
+            "/tmp:size=16m,mode=1777,noexec,nosuid"
+          ],
+          "secretNames": [],
+          "dependsOn": {
+            "client": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "server": {
+              "condition": "service_healthy",
+              "required": true
+            }
+          }
+        },
+        "postgres": {
+          "image": "pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
+          "networks": [
+            "data"
+          ],
+          "ports": [],
+          "mounts": [
+            {
+              "type": "volume",
+              "source": "postgres_data",
+              "target": "/var/lib/postgresql/data",
+              "volume": {}
+            },
+            {
+              "type": "bind",
+              "source": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\docker\\postgres\\production-init.sh",
+              "target": "/docker-entrypoint-initdb.d/01-production.sh",
+              "read_only": true,
+              "bind": {}
+            }
+          ],
+          "tmpfs": [],
+          "secretNames": [
+            "DB_ADMIN_PASSWORD",
+            "DB_PASSWORD",
+            "DB_MIGRATION_PASSWORD"
+          ],
+          "dependsOn": {}
+        },
+        "prometheus": {
+          "image": "prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
+          "networks": [
+            "monitoring",
+            "monitoring_ui"
+          ],
+          "ports": [
+            {
+              "mode": "ingress",
+              "host_ip": "127.0.0.1",
+              "target": 9090,
+              "published": "9090",
+              "protocol": "tcp"
+            }
+          ],
+          "mounts": [
+            {
+              "type": "bind",
+              "source": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\docker\\monitoring\\prometheus.yml",
+              "target": "/etc/prometheus/prometheus.yml",
+              "read_only": true,
+              "bind": {}
+            },
+            {
+              "type": "bind",
+              "source": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\docker\\monitoring\\alerts.yml",
+              "target": "/etc/prometheus/alerts.yml",
+              "read_only": true,
+              "bind": {}
+            },
+            {
+              "type": "volume",
+              "source": "prometheus_data",
+              "target": "/prometheus",
+              "volume": {}
+            }
+          ],
+          "tmpfs": [
+            "/tmp"
+          ],
+          "secretNames": [],
+          "dependsOn": {}
+        },
+        "server": {
+          "image": "aca/server:replace-with-git-sha",
+          "buildContext": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\server",
+          "networks": [
+            "application",
+            "data",
+            "monitoring",
+            "outbound"
+          ],
+          "ports": [],
+          "mounts": [],
+          "tmpfs": [
+            "/tmp:size=256m,mode=1777,noexec,nosuid"
+          ],
+          "secretNames": [
+            "DB_PASSWORD",
+            "DB_MIGRATION_PASSWORD",
+            "GITHUB_CLIENT_SECRET",
+            "OPENROUTER_API_KEY",
+            "TOKEN_ENCRYPTOR_PASSWORD",
+            "TOKEN_ENCRYPTOR_SALT"
+          ],
+          "dependsOn": {
+            "postgres": {
+              "condition": "service_healthy",
+              "required": true
+            }
+          }
+        }
+      },
+      "volumes": {
+        "caddy_config": {
+          "name": "aca-prod_caddy_config"
+        },
+        "caddy_data": {
+          "name": "aca-prod_caddy_data"
+        },
+        "postgres_data": {
+          "name": "aca-prod_postgres_data"
+        },
+        "prometheus_data": {
+          "name": "aca-prod_prometheus_data"
+        }
+      },
+      "networks": {
+        "application": {
+          "name": "aca-prod_application",
+          "ipam": {},
+          "internal": true
+        },
+        "data": {
+          "name": "aca-prod_data",
+          "ipam": {},
+          "internal": true
+        },
+        "monitoring": {
+          "name": "aca-prod_monitoring",
+          "ipam": {},
+          "internal": true
+        },
+        "monitoring_ui": {
+          "name": "aca-prod_monitoring_ui",
+          "ipam": {}
+        },
+        "outbound": {
+          "name": "aca-prod_outbound",
+          "ipam": {}
+        },
+        "public": {
+          "name": "aca-prod_public",
+          "ipam": {}
+        }
+      },
+      "secrets": {
+        "DB_ADMIN_PASSWORD": {
+          "file": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\.secrets\\DB_ADMIN_PASSWORD",
+          "exists": false
+        },
+        "DB_MIGRATION_PASSWORD": {
+          "file": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\.secrets\\DB_MIGRATION_PASSWORD",
+          "exists": false
+        },
+        "DB_PASSWORD": {
+          "file": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\.secrets\\DB_PASSWORD",
+          "exists": false
+        },
+        "GITHUB_CLIENT_SECRET": {
+          "file": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\.secrets\\GITHUB_CLIENT_SECRET",
+          "exists": false
+        },
+        "OPENROUTER_API_KEY": {
+          "file": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\.secrets\\OPENROUTER_API_KEY",
+          "exists": false
+        },
+        "TOKEN_ENCRYPTOR_PASSWORD": {
+          "file": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\.secrets\\TOKEN_ENCRYPTOR_PASSWORD",
+          "exists": false
+        },
+        "TOKEN_ENCRYPTOR_SALT": {
+          "file": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\.secrets\\TOKEN_ENCRYPTOR_SALT",
+          "exists": false
+        }
+      }
+    },
+    "development": {
+      "project": "ai-codebase-assistence",
+      "services": {
+        "postgres": {
+          "image": "pgvector/pgvector:pg16",
+          "networks": [
+            "default"
+          ],
+          "ports": [
+            {
+              "mode": "ingress",
+              "host_ip": "127.0.0.1",
+              "target": 5432,
+              "published": "5433",
+              "protocol": "tcp"
+            }
+          ],
+          "mounts": [
+            {
+              "type": "volume",
+              "source": "aca_pg_data",
+              "target": "/var/lib/postgresql/data",
+              "volume": {}
+            },
+            {
+              "type": "bind",
+              "source": "C:\\Users\\yashk\\Desktop\\ai-codebase-assistence\\docker\\postgres\\init-extensions.sql",
+              "target": "/docker-entrypoint-initdb.d/01-extensions.sql",
+              "read_only": true,
+              "bind": {}
+            }
+          ],
+          "tmpfs": [],
+          "secretNames": [],
+          "dependsOn": {}
+        }
+      },
+      "volumes": {
+        "aca_pg_data": {
+          "name": "ai-codebase-assistence_aca_pg_data"
+        }
+      },
+      "networks": {
+        "default": {
+          "name": "ai-codebase-assistence_default",
+          "ipam": {}
+        }
+      },
+      "secrets": {}
+    }
+  }
+}

@@ -9,8 +9,12 @@ import ai_codebase_assistence.server.entity.User;
 import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
+import java.io.Serial;
+import java.io.Serializable;
 
-public class AppUserPrincipal implements OAuth2User {
+public class AppUserPrincipal implements OAuth2User, Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private final User user;
     private final Map<String, Object> attributes;
 

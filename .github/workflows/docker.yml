@@ -1,0 +1,23 @@
+name: Docker deployment verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  containers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test isolated deployment with fake credentials
+        shell: pwsh
+        run: ./scripts/docker/integration.ps1
+      - name: Container status on failure
+        if: failure()
+        run: docker ps -a

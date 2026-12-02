@@ -46,6 +46,10 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 )
                 .authorizeHttpRequests(auth -> auth
+                        // The production management port is private. Expose only
+                        // probes and metrics, never environment/config endpoints.
+                        .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/prometheus").permitAll()
+                        .requestMatchers("/actuator/**").denyAll()
                         .requestMatchers(
                                 "/api/auth/login-url",
                                 "/oauth2/**",

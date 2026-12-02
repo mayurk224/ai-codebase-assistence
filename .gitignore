@@ -1,0 +1,8 @@
+# Production configuration, credentials, backups, and local test artifacts.
+/.env
+/.env.*
+!/.env.example
+/.secrets/
+/.deploy/
+/backups/
+/docker-compose.override.yml
